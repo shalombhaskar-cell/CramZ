@@ -1,1 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BrainZ - Home</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
 
+    body {
+      background-color: #f5eaae;
+      color: #000000;
+    }
+
+    .header-bar {
+      background-color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 30px;
+    }
+
+    .logo-text {
+      font-size: 26px;
+      font-weight: bold;
+    }
+
+    .search-box {
+      width: 45%;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 8px 15px;
+      border-radius: 20px;
+      border: 1px solid #ccc;
+      outline: none;
+      font-size: 13px;
+    }
+
+    .sidebar-btn {
+      cursor: pointer;
+    }
+
+    .line {
+      width: 22px;
+      height: 3px;
+      background-color: #000000;
+      margin: 4px 0;
+      border-radius: 2px;
+    }
+
+    .main-container {
+      text-align: center;
+      max-width: 800px;
+      margin: 0 auto;
+      padding-top: 40px;
+    }
+
+    .main-title {
+      font-size: 38px;
+      margin-bottom: 15px;
+    }
+
+    .description {
+      font-size: 15px;
+      line-height: 1.4;
+      margin-bottom: 25px;
+      padding: 0 10px;
+    }
+
+    .button-group {
+      margin-bottom: 40px;
+    }
+
+    .btn {
+      padding: 10px 25px;
+      font-size: 14px;
+      font-weight: bold;
+      border-radius: 6px;
+      cursor: pointer;
+      margin: 0 5px;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-white {
+      background-color: #ffffff;
+      color: #000000;
+      border: 1px solid #000000;
+    }
+
+    .btn-black {
+      background-color: #222222;
+      color: #ffffff;
+      border: 1px solid #222222;
+    }
+
+    .cards-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    .arrow {
+      font-size: 20px;
+      font-weight: bold;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .card {
+      width: 210px;
+      height: 240px;
+      border-radius: 15px;
+      padding: 15px;
+      text-align: left;
+    }
+
+    .card h2 {
+      font-size: 28px;
+      font-weight: bold;
+    }
+
+    .quizz {
+      background-color: #9fe2bf;
+    }
+
+    .coursez {
+      background-color: #ffb3ba;
+    }
+
+    .cardz {
+      background-color: #c0b2f0;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header-bar">
+    <div class="logo-text">CramZ</div>
+
+    <div class="search-box">
+      <input type="text" placeholder="Cram flashcards, quizzes, courses...">
+    </div>
+
+    <div class="sidebar-btn">
+      <div class="line"></div>
+      <div class="line"></div>
+      <div class="line"></div>
+    </div>
+  </div>
+
+  <div class="main-container">
+    <h1 class="main-title">Do you study, or do you cram?</h1>
+    <p class="description">
+      Find out now by taking our comprehensive, user tested, study style quiz. Whether you are a notemaker, a quiztaker, or a flexible learner, sign up now to start cramming.
+    </p>
+
+    <div class="button-group">
+      <a href="#" class="btn btn-white">Find style</a>
+      <a href="#" class="btn btn-black">Get started</a>
+    </div>
+
+      <div class="card quizz">
+        <h2>QuizZ</h2>
+      </div>
+
+      <div class="card coursez">
+        <h2>CourseZ</h2>
+      </div>
+
+      <div class="card cardz">
+        <h2>CardZ</h2>
+      </div>
+
+  </div>
+
+</body>
+</html>
