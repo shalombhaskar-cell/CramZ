@@ -1,8 +1,10 @@
 <!DOCTYPE html>
+<!-- Pavit has written the following code for desktop 1 --> 
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!--Shalom: The links navigate to separate files for the css and js --> <link rel="stylesheet" href="style.css">
   <title>BrainZ - Home</title>
   <style>
     * {
@@ -154,7 +156,27 @@
       <div class="line"></div>
       <div class="line"></div>
       <div class="line"></div>
-    </div>
+      <!--Shalom:The following code is for an animated side navigation, sourced from W3 Schools -->
+    <div id="mySidenav" class="sidenav">
+      <a href="javascript:void(0)" class="closebtn"
+      onclick="closeNav()">
+     <!--Shalom:this shows as an X symbol to close side nav --> &times;</a>
+     <!--Shalom:for now the target links are blank, but when we code the other pages we can connect them -->
+     <a href="#">QuizZ</a>
+     <a href="#">CourseZ</a>
+     <a href="#">VlogZ</a>
+     <a href="#">GameZ</a>
+     <a href="#">CardZ</a>
+   </div>
+    <!--Shalom: This opens the side nav menu-->
+    <span style="font-size:30px;cursor:pointer" onclick="openNav()">&#9776;</span>
+    <!--Shalom: Styling and JS for this are in other files -->
+
+   </nav>
+
+     <script src="script.js"></script>
+
+   </div>
   </div>
 
   <div class="main-container">
@@ -183,4 +205,5 @@
   </div>
 
 </body>
+<!---->
 </html>
