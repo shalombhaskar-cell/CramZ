@@ -9,7 +9,8 @@ body {
     }
 
     body {
-      background-color: #f5eaae;
+      background-color: #f5eaae; /*I don't like this color, change it to white.*/
+      
       color: #000000;
     }
 
