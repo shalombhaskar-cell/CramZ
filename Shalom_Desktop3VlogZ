@@ -14,6 +14,30 @@
 <body>
 
  <header>
+  <div class="CramZ_logo">
+    <img src="https://drive.google.com/file/d/1DB45zaJ8l_suSQdS86Zbdyom173VLRCp/view?usp=sharing" 
+     alt="CramZ" onclick="logo()">
+  </div>
+    
+  <div class="search-box">
+   <input type="text" placeholder="Cram flashcards, quizzes, courses...">
+  </div>
+
+  <div id="mySidenav" class="nav_menu">
+   <a href="javascript:void(0)" class="closebtn"
+     onclick="closeNav()">
+     <!--Shalom:this shows as an X symbol to close side nav --> &times;</a>
+     <!--Shalom:for now the target links are blank, but when we code the other pages we can connect them -->
+     <a href="#">QuizZ</a>
+     <a href="#">CourseZ</a>
+     <a href="#">VlogZ</a>
+     <a href="#">GameZ</a>
+     <a href="#">CardZ</a>
+   </div>
+    <!--Shalom: This opens the side nav menu-->
+    <span style="font-size:30px;cursor:pointer" onclick="openNav()">&#9776;</span>
+
+   </nav>
 
 
 
