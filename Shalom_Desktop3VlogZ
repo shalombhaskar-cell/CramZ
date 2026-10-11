@@ -5,7 +5,41 @@
  <meta name="viewport" content="width=device-width, initial-scale=1.0">
  <title>VlogZ</title>
  <style>
+   body {
+      background-color: #f5eaae; 
+      
+      color: #000000;
+    }
 
+    .header-bar {
+      background-color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 30px;
+    }
+
+    .logo-text {
+      font-size: 26px;
+      font-weight: bold;
+    }
+
+    .search-box {
+      width: 45%;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 8px 15px;
+      border-radius: 20px;
+      border: 1px solid #ccc;
+      outline: none;
+      font-size: 13px;
+    }
+
+    .sidebar-btn {
+      cursor: pointer;
+    }
    
  </style>
 
