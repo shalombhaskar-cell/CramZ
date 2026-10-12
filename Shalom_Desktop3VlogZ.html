@@ -190,7 +190,7 @@
    }
    .video-card {
     position:relative;
-    curson:pointer;
+    cursor:pointer;
     border-radius:8px;
     overflow:hidden;
    }
@@ -222,6 +222,44 @@
    .video-card:hover{
     transform: scale(1.03);
    }
+
+   #mini-player {
+    grid-column: 2;
+    width: 100%;
+    position: relative;
+    background: #ffffff;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+   }
+
+   #mini-player[hidden] {
+    display: none;
+   }
+
+   #mini-player iframe {
+    display: block;
+    width: 100%;
+    border: none;
+   }
+
+  #close-player {
+    display: block;
+    margin-left: auto;
+    margin-bottom: 8px;
+    padding: 8px 12px;
+    cursor: pointer;
+   }
+
+  .video-card {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+   }
+  
    .main-post {
     min-width: 0;
     background-color: white;
@@ -234,43 +272,6 @@
     height: auto;
    }
   </style>
-  
-  <script>
-    function openNav() {
-  document.getElementById("mySidenav").style.width = "250px";
-}
-
-    function closeNav() {
-  document.getElementById("mySidenav").style.width = "0";
-}
-   const videoCards =
-    document.querySelectorAll(".video-card");
-
-   const miniPlayer=
-    document.getElementById("mini-player");
-
-   const youtubePlayer =
-    document.getElementById("youtube-player");
-
-   const closeButton =
-    document.getElementById("close-player");
-
-   videoCards.forEach(function(card) {
-    card.addEventListener("click",function() {
-     const videoId = card.dataset.videoId;
-
-     youtubePlayer.src=
-      "https://www.youtube-nocookie.com/embed/" + videoId +"?autoplay=1";
-     miniPlayer.hidden = false;
-    });
-   });
-
-  closeButton.addEventListener("click", function() {
-    youtubePlayer.src = "";
-    miniPlayer.hidden = true;
-  });
-   
- </script>
 
 
 </head>
@@ -302,7 +303,6 @@
     <!--Shalom: This opens the side nav menu-->
     <span style="font-size:30px;cursor:pointer" onclick="openNav()">&#9776;</span>
 
-   </nav>
  </header>
 
  <main>
@@ -402,6 +402,42 @@
   </div>
  </div>
 </footer>
+ <script>
+    function openNav() {
+  document.getElementById("mySidenav").style.width = "250px";
+}
+
+    function closeNav() {
+  document.getElementById("mySidenav").style.width = "0";
+}
+   const videoCards =
+    document.querySelectorAll(".video-card");
+
+   const miniPlayer=
+    document.getElementById("mini-player");
+
+   const youtubePlayer =
+    document.getElementById("youtube-player");
+
+   const closeButton =
+    document.getElementById("close-player");
+
+   videoCards.forEach(function(card) {
+    card.addEventListener("click",function() {
+     const videoId = card.dataset.videoId;
+
+     youtubePlayer.src=
+      "https://www.youtube-nocookie.com/embed/" + videoId +"?autoplay=1";
+     miniPlayer.hidden = false;
+    });
+   });
+
+  closeButton.addEventListener("click", function() {
+    youtubePlayer.src = "";
+    miniPlayer.hidden = true;
+  });
+   
+ </script>
 
 
 
