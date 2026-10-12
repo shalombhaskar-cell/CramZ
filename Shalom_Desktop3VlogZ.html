@@ -150,6 +150,29 @@
     .nav_menu {padding-top: 15px;}
     .nav_menu a {font-size: 18px;}
     }  
+  
+   .page-heading {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 10px 16px;
+    background: #fffdf0;
+    }
+   .creator-list {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    padding-left: 25px;
+    }
+   .creator-row {
+    display: block;
+    width: 100%;
+    max-width: 360px;
+    height: 38px;
+    object-fit: contain;
+    object-position: left center;
+    }
    .vlog-layout {
     display: grid;
     grid-template-columns: 1fr 2fr 1fr;
@@ -263,12 +286,14 @@
  </header>
 
  <main>
-  <main class="profile-row">
-   <div>VlogZ</div>
-   <div>
-    <img src="Profile Row VlogZ Page.png" alt="Profile Row">
+  <section class="page-heading">
+   <h1>VlogZ</h1>
+   <div class="creator-list">
+    <img src="Profile Row VlogZ Page.png" 
+     alt="Profile Row"
+     class="creator-row">
    </div>
-  </div>
+  </section>
  
   <main class="vlog-layout">
 
