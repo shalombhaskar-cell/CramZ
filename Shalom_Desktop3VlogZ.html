@@ -199,6 +199,25 @@
     aspect-ratio:16/9;
     object-fit: cover;
    }
+   .play-icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    font-size: 18px;
+    pointer-events: none;
+   }
+   
    .video-card:hover{
     transform: scale(1.03);
    }
@@ -298,27 +317,27 @@
   <main class="vlog-layout">
 
    <section class="side-videos">
-    <div class="video-card"
+    <button class="video-card"
       data-video-id="TjPFZaMe2yw">
      <img
       src="TED-Ed_3tips-thumbnail.jpg"
       alt="TED-Ed - 3 tips on how to study effectively">
      <span class="play-icon">&#9654;</span>
-    </div>
-    <div class="video-card"
+    </button>
+    <button class="video-card"
       data-video-id="3tisOnOkwzo">
      <img
       src="Biology_explained-thumbnail.jpg"
       alt="BIOLOGY explained in 17 Minutes">
      <span class="play-icon">&#9654;</span>
-    </div>
-    <div class="video-card"
+    </button>
+    <button class="video-card"
       data-video-id="iOTD5f6E0fo">
      <img
       src="2hourPomodoro.jpg"
       alt="2 Hour Pomodoro (30 min focus • 2 & 5 min breaks)">
      <span class="play-icon">&#9654;</span>
-    </div>
+    </button>
    </section>
 
    <div id="mini-player" hidden>
