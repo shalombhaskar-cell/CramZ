@@ -232,17 +232,91 @@
     cursor: pointer;
    }
   
-   .main-post {
+ .main-post {
     min-width: 0;
-    background-color: white;
-    border: 1px solid #ccc;
+    background: #ffffff;
+    border: 1px solid #e4dfcf;
+    border-radius: 10px;
     overflow: hidden;
    }
-   .main-post img{
-    display: block;
-    width: 100%;
-    height: auto;
+
+ .post-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
    }
+
+  .post-header img {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    object-fit: cover;
+   }
+
+ .creator-info {
+  flex: 1;
+ }
+
+ .creator-info h3,
+ .post-caption h3 {
+   font-size: 14px;
+   margin-bottom: 4px;
+  }
+
+  .creator-info p {
+   font-size: 12px;
+   color: #777;
+  }
+
+  .follow-btn {
+   background: #f7fac3;
+   border: 1px solid #e0d98b;
+   border-radius: 18px;
+   padding: 7px 12px;
+   cursor: pointer;
+  }
+
+  .post-image {
+   display: block;
+   width: 100%;
+   aspect-ratio: 4 / 3;
+   object-fit: cover;
+  }
+
+  .post-interact {
+   display: flex;
+   gap: 12px;
+   padding: 12px;
+  }
+
+  .post-interact button {
+   background: none;
+   border: none;
+   cursor: pointer;
+   font-size: 14px;
+  }
+
+  .post-caption {
+   padding: 0 12px 14px;
+  }
+
+  .post-caption p {
+   font-size: 13px;
+   line-height: 1.5;
+   margin-top: 7px;
+  }
+
+  .post-tags {
+   color: #746527;
+  }
+
+  .post-date {
+    color: #888;
+    font-size: 11px !important;
+  }
+
+ 
   </style>
 
 
@@ -315,9 +389,39 @@
    
 
    <section class="main-post">
-    <!-- Creator details -->
-    <!-- Image carousel -->
-    <!-- Caption and like button -->
+
+    <div class="post-header">
+     <img src="duckavatar.png" alt="Vlogger pfp">
+     <div class="creator-info">
+      <h3>John_studyvlogger123</h3>
+     </div>
+     <button class="follow-btn" id="follow-btn">
+       Follow
+     </button>
+    </div>
+
+    <img
+     class="post"
+     src="studying.jpg"
+     alt="Study day vlog photos">
+    <div class="post-interact">
+     <button id="like-btn" aria-label="Like post">
+      &#9825;<span id="like-count">128</span>
+     </button>
+
+     <button id="comment-btn" aria-label="Comments">
+      &#128172;</button>
+    </div>
+
+    <div class="post-caption">
+     <h3>Days at the library</h3>
+     <p>A few pics from today! Follow for more tips!</p>
+     <p class="post-tags">
+      #aesthetic vlogs #Cramz #Youtubers
+     </p>
+     <p clss="post-date">Posted 7 hours ago</p>
+    </div>
+    
    </section>
 
    <section class="side-videos">
@@ -382,6 +486,29 @@
       "https://www.youtube.com/watch?v=" + videoId,"_blank");
     });
    });
+
+const likeBtn = document.getElementById("like-btn");
+const likeCount = document.getElementById("like-count");
+const followBtn = document.getElementById("follow-btn");
+
+let liked = false;
+let following = false;
+let likes = 128;
+
+likeBtn.addEventListener("click", function() {
+  liked = !liked;
+  likes += liked ? 1 : -1;
+
+  likeCount.textContent = likes;
+  likeBtn.style.color = liked ? "#e53935" : "#000";
+  likeBtn.firstChild.textContent = liked ? "♥ " : "♡ ";
+});
+
+followBtn.addEventListener("click", function() {
+  following = !following;
+  followBtn.textContent = following ? "Following" : "Follow";
+});
+  
 
    
  </script>
