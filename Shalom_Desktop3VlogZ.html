@@ -163,7 +163,6 @@
     min-width: 0;
     display: flex;
     align-items: center;
-    padding-left: 25px;
     }
    .creator-row {
     display: block;
@@ -316,6 +315,126 @@
     font-size: 11px !important;
   }
 
+  .right-sidebar {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 15px;
+  background: #ffffff;
+  border: 1px solid #e4dfcf;
+  border-radius: 10px;
+}
+
+.sidebar-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.sidebar-heading h2,
+.study-tip h2,
+.trending-section h2 {
+  font-size: 16px;
+}
+
+.sidebar-heading a {
+  font-size: 12px;
+  color: #796a24;
+  text-decoration: none;
+}
+
+.creator-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.creator-card > img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.creator-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.creator-details h3 {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.creator-details p {
+  font-size: 10px;
+  color: #777;
+  margin-top: 4px;
+}
+
+.suggest-follow {
+  background: #f7fac3;
+  border: 1px solid #e4df9b;
+  border-radius: 15px;
+  padding: 6px 8px;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.study-tip {
+  background: #fff8df;
+  border-radius: 8px;
+  padding: 13px;
+}
+
+.study-tip p {
+  margin-top: 8px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.trending-section {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.trending-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: #111;
+}
+
+.trending-number {
+  font-size: 20px;
+  font-weight: bold;
+  color: #b6a64e;
+}
+
+.trending-link strong,
+.trending-link small {
+  display: block;
+}
+
+.trending-link strong {
+  font-size: 12px;
+}
+
+.trending-link small {
+  font-size: 11px;
+  color: #777;
+  margin-top: 4px;
+}
+
+.trending-link:hover strong {
+  text-decoration: underline;
+}
  
   </style>
 
@@ -409,10 +528,6 @@
       &#9825;<span id="like-count">128</span>
      </button>
 
-     <button id="comment-btn" aria-label="Comments">
-      &#128172;</button>
-    </div>
-
     <div class="post-caption">
      <h3>Just some art...</h3>
      <p>Something I drew out of boredom. Follow for study tips!</p>
@@ -425,8 +540,83 @@
    </section>
 
    <section class="side-videos">
-    <!-- Right video thumbnails -->
-   </section>
+    
+<section class="right-sidebar">
+
+  <div class="sidebar-heading">
+    <h2>Suggested Creators</h2>
+    <a href="#">See all</a>
+  </div>
+
+  <div class="creator-card">
+    <img src="NewUser-avatar.png" alt="Study creator">
+    <div class="creator-details">
+      <h3>NewUser</h3>
+      <p>....</p>
+    </div>
+    <button class="suggest-follow">Follow</button>
+  </div>
+
+  <div class="creator-card">
+    <img src="BrainZ-avatar.png" alt="Biology creator">
+    <div class="creator-details">
+      <h3>BrainZ</h3>
+      <p>Follow for pro tips!</p>
+    </div>
+    <button class="suggest-follow">Follow</button>
+  </div>
+
+  <div class="creator-card">
+    <img src="Pingu-avatar.png" alt="Maths creator">
+    <div class="creator-details">
+      <h3>PinguStudies</h3>
+      <p>Maths and Coding Explainers</p>
+    </div>
+    <button class="suggest-follow">Follow</button>
+  </div>
+
+  <div class="study-tip">
+    <h2>💡 Study Tip</h2>
+    <p>
+      Break a big task into smaller steps.
+      Focus on one goal at a time!
+    </p>
+  </div>
+
+  <div class="trending-section">
+    <h2>Trending on VlogZ</h2>
+
+    <a href="https://www.youtube.com/watch?v=Y4dnlvGBznU"
+       target="_blank" rel="noopener"
+       class="trending-link">
+      <span class="trending-number">01</span>
+      <span>
+        <strong>Study smarter</strong>
+        <small>Study techniques</small>
+      </span>
+    </a>
+
+    <a href="https://www.youtube.com/watch?v=uIU4uoeNxnI"
+       target="_blank" rel="noopener"
+       class="trending-link">
+      <span class="trending-number">02</span>
+      <span>
+        <strong>Physics Explained in 11 Minutes!</strong>
+        <small>Science & learning</small>
+      </span>
+    </a>
+
+    <a href="https://www.youtube.com/watch?v=uBGl2BujkPQ"
+       target="_blank" rel="noopener"
+       class="trending-link">
+      <span class="trending-number">03</span>
+      <span>
+        <strong>Learn About Anatomy</strong>
+        <small>Anatomy & Physiology</small>
+      </span>
+    </a>
+  </div>
+</section>
 
 </main>
    
@@ -507,6 +697,17 @@ likeBtn.addEventListener("click", function() {
 followBtn.addEventListener("click", function() {
   following = !following;
   followBtn.textContent = following ? "Following" : "Follow";
+});
+
+  const followButtons =
+  document.querySelectorAll(".suggest-follow");
+
+followButtons.forEach(function(button) {
+  button.addEventListener("click", function() {
+    const isFollowing = button.textContent === "Following";
+
+    button.textContent = isFollowing ? "Follow" : "Following";
+  });
 });
   
 
