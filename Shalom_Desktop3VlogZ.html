@@ -378,9 +378,8 @@
     card.addEventListener("click",function() {
      const videoId = card.dataset.videoId;
 
-     const videoURL =
-      "https://www.youtube.com/embed/" + videoId;
-    window.open(videoURL, "_blank", "noopener");
+     window.open(
+      "https://www.youtube.com/watch?v=" + videoId,"_blank");
     });
    });
 
