@@ -1,1 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CramZ - QuizZ</title>
+  <style>
+    /* Basic Reset */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
 
+    body {
+      background-color: #fdfae7;
+      color: #333;
+    }
+
+    /* Header Styling */
+    header {
+      background-color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 40px;
+      border-bottom: 1px solid #e5e5e5;
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* ONLY THE LOGO USES AN IMG SRC */
+    .logo-img {
+      height: 50px;
+      width: auto;
+    }
+
+    .logo-text {
+      font-size: 28px;
+      font-weight: bold;
+      color: #000;
+    }
+
+    .search-box {
+      width: 450px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 8px 18px;
+      border-radius: 20px;
+      border: 1px solid #ccc;
+      outline: none;
+      font-size: 13px;
+    }
+
+    .user-profile-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 2px solid #333;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 18px;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 25px 20px;
+    }
+
+    .page-title {
+      font-size: 32px;
+      margin-bottom: 20px;
+      font-weight: bold;
+    }
+
+    /* Main Grid Layout */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 25px;
+    }
+
+    /* User Profile Card */
+    .user-card {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      margin-bottom: 30px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+    }
+
+    .avatar-box {
+      width: 110px;
+      height: 110px;
+      background-color: #f7cb15;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 55px;
+      flex-shrink: 0;
+    }
+
+    .user-details {
+      flex: 1;
+    }
+
+    .username-badge {
+      background-color: #f3edd9;
+      padding: 4px 14px;
+      border-radius: 4px;
+      display: inline-block;
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 12px;
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 10px;
+      background-color: #e0e0e0;
+      border-radius: 5px;
+      margin-bottom: 15px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      width: 75%;
+      height: 100%;
+      background-color: #9e9e9e;
+    }
+
+    .timer-display {
+      background-color: #ebdcb9;
+      border-radius: 12px;
+      padding: 10px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .time-digits {
+      background: white;
+      padding: 6px 16px;
+      border-radius: 6px;
+      font-size: 26px;
+      font-weight: bold;
+    }
+
+    .ampm-toggle {
+      background: white;
+      padding: 4px 6px;
+      border-radius: 4px;
+      font-size: 10px;
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    .timer-actions {
+      font-size: 11px;
+      font-weight: bold;
+      color: #555;
+    }
+
+    /* Section Title */
+    .section-title {
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 15px;
+      letter-spacing: 0.5px;
+    }
+
+    /* Quiz Grid */
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+    }
+
+    .quiz-card {
+      background-color: #a3a2aa;
+      color: white;
+      text-decoration: none;
+      height: 115px;
+      border-radius: 8px;
+      padding: 15px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    .quiz-card:hover {
+      transform: translateY(-3px);
+      background-color: #888691;
+    }
+
+    .quiz-card h3 {
+      font-size: 16px;
+      font-weight: bold;
+      text-transform: uppercase;
+      line-height: 1.2;
+    }
+
+    .question-badge {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      width: 34px;
+      height: 34px;
+      background-color: white;
+      color: #333;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: bold;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+
+    /* Sidebar Styling */
+    .sidebar-section {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+    }
+
+    .leaderboard-title, .rewards-title {
+      text-align: center;
+      font-size: 16px;
+      font-weight: bold;
+      margin-bottom: 15px;
+      letter-spacing: 0.5px;
+    }
+
+    .leaderboard-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+
+    .leader-pill {
+      background-color: #e5b367;
+      color: white;
+      padding: 8px 15px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: bold;
+      font-size: 16px;
+    }
+
+    .leader-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background-color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+
+    .star-pyramid {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      margin-top: 10px;
+    }
+
+    .star-row {
+      color: #f3c319;
+      font-size: 20px;
+      letter-spacing: 2px;
+    }
+
+    /* Footer Styling */
+    footer {
+      background-color: #fdfae7;
+      padding: 40px 20px;
+      margin-top: 50px;
+      border-top: 1px solid #e8e2c8;
+    }
+
+    .footer-content {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr) 160px;
+      gap: 20px;
+    }
+
+    .footer-col h4 {
+      font-size: 15px;
+      margin-bottom: 12px;
+      color: #111;
+    }
+
+    .footer-col ul {
+      list-style: none;
+    }
+
+    .footer-col ul li {
+      margin-bottom: 8px;
+    }
+
+    .footer-col ul li a {
+      text-decoration: none;
+      color: #333;
+      font-size: 14px;
+    }
+
+    .footer-col ul li a:hover {
+      text-decoration: underline;
+    }
+
+    .qr-card {
+      background: #ffffff;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .qr-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .qr-card span {
+      font-size: 12px;
+      font-weight: bold;
+      display: block;
+      margin-top: 6px;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header Navigation -->
+  <header>
+    <div class="logo-container">
+      <!-- ONLY LOGO USES AN IMG SRC TAG -->
+      <img src="logo.png" alt="CramZ Logo" class="logo-img">
+      
+    </div>
+
+    <div class="search-box">
+      <input type="text" placeholder="Cram flashcards, quizzes, courses">
+    </div>
+
+    <div class="user-profile-btn">👤</div>
+  </header>
+
+  <!-- Main Webpage Body -->
+  <div class="container">
+    <h1 class="page-title">QuizZ</h1>
+
+    <div class="main-grid">
+      
+      <!-- Left Column -->
+      <div class="main-content">
+        
+        <!-- User Profile Card -->
+        <div class="user-card">
+          <div class="avatar-box">🐤</div>
+          <div class="user-details">
+            <div class="username-badge">John</div>
+            <div class="progress-bar-bg">
+              <div class="progress-bar-fill"></div>
+            </div>
+            
+            <div class="timer-display">
+              <div class="time-digits">20</div>
+              <span style="font-size: 20px; font-weight: bold;">:</span>
+              <div class="time-digits">00</div>
+              <div class="ampm-toggle">
+                <div>AM</div>
+                <div style="font-weight: bold;">PM</div>
+              </div>
+              <div class="timer-actions">
+                <span>Cancel</span> &nbsp; <span>OK</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Featured Quizzes Grid (Each links directly to real online quizzes) -->
+        <h2 class="section-title">FEATURED QUIZZES</h2>
+        
+        <div class="quiz-grid">
+          <a href="https://quizizz.com/join" target="_blank" class="quiz-card">
+            <h3>MATH</h3>
+            <div class="question-badge">?</div>
+          </a>
+
+          <a href="https://world-geography-games.com" target="_blank" class="quiz-card">
+            <h3>GEO</h3>
+            <div class="question-badge">?</div>
+          </a>
+
+          <a href="https://www.educationplanner.org/students/self-assessments/learning-styles-quiz.shtml" target="_blank" class="quiz-card">
+            <h3>FIND YOUR LEARNING STYLE</h3>
+            <div class="question-badge">?</div>
+          </a>
+
+          <a href="https://www.cambridgeenglish.org/test-your-english/" target="_blank" class="quiz-card">
+            <h3>ENGLISH</h3>
+            <div class="question-badge">?</div>
+          </a>
+
+          <a href="https://www.historyextra.com/quizzes/" target="_blank" class="quiz-card">
+            <h3>HISTORY</h3>
+            <div class="question-badge">?</div>
+          </a>
+
+          <a href="https://quizlet.com" target="_blank" class="quiz-card">
+            <h3>SCIENCE</h3>
+            <div class="question-badge">?</div>
+          </a>
+        </div>
+
+      </div>
+
+      <!-- Right Sidebar Column -->
+      <div class="sidebar-section">
+        
+        <h3 class="leaderboard-title">LEADER BOARD</h3>
+        
+        <div class="leaderboard-list">
+          <div class="leader-pill">
+            <div class="leader-avatar">👧</div>
+            <span>Mary</span>
+          </div>
+          <div class="leader-pill">
+            <div class="leader-avatar">👩</div>
+            <span>Susana</span>
+          </div>
+          <div class="leader-pill">
+            <div class="leader-avatar">👦</div>
+            <span>Jake</span>
+          </div>
+          <div class="leader-pill">
+            <div class="leader-avatar">👧</div>
+            <span>Lara</span>
+          </div>
+        </div>
+
+        <h3 class="rewards-title">REWARDS FOR TODAY</h3>
+        
+        <div class="star-pyramid">
+          <div class="star-row">⭐⭐⭐⭐⭐⭐⭐</div>
+          <div class="star-row">⭐⭐⭐⭐</div>
+          <div class="star-row">⭐⭐</div>
+          <div class="star-row">⭐</div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Footer Section -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-col">
+        <h4>About us</h4>
+        <ul>
+          <li><a href="#">About CramZ</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>For students</h4>
+        <ul>
+          <li><a href="#">QuizZ</a></li>
+          <li><a href="#">CourseZ</a></li>
+          <li><a href="#">CardZ</a></li>
+          <li><a href="#">GameZ</a></li>
+          <li><a href="#">VlogZ</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="#">Help Centre</a></li>
+          <li><a href="#">Sign up</a></li>
+          <li><a href="#">Honour Code</a></li>
+          <li><a href="#">Community guidelines</a></li>
+          <li><a href="#">Terms</a></li>
+          <li><a href="#">EULA</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Language</h4>
+        <ul>
+          <li><a href="#">English(UK)</a></li>
+        </ul>
+      </div>
+
+      <div class="qr-box">
+        <img class="qr-code" src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=https://cramz.example.com" alt="QR Code">
+        <div class="qr-text">Get the app</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Javascript for the timer -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const timeDigits = document.querySelectorAll('.time-digits');
+      const minDisplay = timeDigits[0];
+      const secDisplay = timeDigits[1];
+      const cancelBtn = document.querySelectorAll('.timer-actions span')[0];
+      const okBtn = document.querySelectorAll('.timer-actions span')[1];
+      const amPmDivs = document.querySelectorAll('.ampm-toggle div');
+
+      let totalSeconds = 20 * 60; // Default 20:00 countdown
+      let timerInterval = null;
+      let isRunning = false;
+
+      // Enable pointer cursor for interactive elements
+      cancelBtn.style.cursor = 'pointer';
+      okBtn.style.cursor = 'pointer';
+      amPmDivs.forEach(div => div.style.cursor = 'pointer');
+
+      function updateDisplay() {
+        const mins = Math.floor(totalSeconds / 60);
+        const secs = totalSeconds % 60;
+        minDisplay.textContent = String(mins).padStart(2, '0');
+        secDisplay.textContent = String(secs).padStart(2, '0');
+      }
+
+      function startTimer() {
+        if (isRunning) return;
+        isRunning = true;
+        timerInterval = setInterval(() => {
+          if (totalSeconds > 0) {
+            totalSeconds--;
+            updateDisplay();
+          } else {
+            clearInterval(timerInterval);
+            isRunning = false;
+            okBtn.textContent = 'OK';
+            alert('Time is up!');
+          }
+        }, 1000);
+      }
+
+      function pauseTimer() {
+        clearInterval(timerInterval);
+        isRunning = false;
+      }
+
+      function resetTimer() {
+        clearInterval(timerInterval);
+        isRunning = false;
+        totalSeconds = 20 * 60;
+        updateDisplay();
+      }
+
+      // OK button starts and pauses the countdown
+      okBtn.addEventListener('click', () => {
+        if (!isRunning) {
+          startTimer();
+          okBtn.textContent = 'Pause';
+        } else {
+          pauseTimer();
+          okBtn.textContent = 'OK';
+        }
+      });
+
+      // Cancel button resets the countdown back to 20:00
+      cancelBtn.addEventListener('click', () => {
+        resetTimer();
+        okBtn.textContent = 'OK';
+      });
+
+      // AM / PM selector toggle
+      amPmDivs.forEach(div => {
+        div.addEventListener('click', () => {
+          amPmDivs.forEach(d => d.style.fontWeight = 'normal');
+          div.style.fontWeight = 'bold';
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>
