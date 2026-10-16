@@ -1,0 +1,147 @@
+ <style>
+  /*Page Header, logo, search box, menu*/
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+   body {
+      background-color: #f5eaae; 
+      color: #000000;
+    }
+
+   header{
+      background-color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 30px;
+    }
+  
+    .CramZ_logo {
+      width: 90px;
+      height: 40px;
+    }
+    .CramZ_logo img {
+      width: 120%;
+      height: 120%;
+      object-fit: cover;
+    }
+    .search-box {
+      display: flex;
+      align-items: center;
+      background-color: #ffffff;
+      border: 1.5px solid #ccc;
+      border-radius: 20px;
+      padding: 6px 15px;
+      width: 55%;
+    } 
+    .search-box input {
+      border: none;
+      outline: none;
+      width: 100%;
+      font-size: 14px;
+    }
+    .sidebar-btn {
+      cursor: pointer;
+    }
+    /* Shalom: Below is CSS for the side navigation menu */
+    .nav_menu {
+      height: 100%; /* 100% Full-height */
+      width: 0; /* 0 width - change this with JavaScript */
+      position: fixed; /* Stay in place */
+      z-index: 1; /* Stay on top */
+      top: 0; /* Stay at the top */
+      right: 0;
+      background-color: #f7fac3; /* Light Yellow*/
+      overflow-x: hidden; /* Disable horizontal scroll */
+      padding-top: 60px; /* Place content 60px from the top */
+      transition: 0.5s; /* 0.5 second transition effect to slide in the sidenav */
+    }
+
+    /* The navigation menu links */
+    .nav_menu a {
+      padding: 8px 8px 8px 32px;
+      text-decoration: none;
+      font-size: 25px;
+      color: #050505;
+      display: block;
+      transition: 0.3s;
+    }
+
+     /* When you mouse over the navigation links, change their color */
+    .nav_menu a:hover {
+      color: #4d4d4d;
+    }
+
+    /* Position and style the close button (top right corner) */
+   .nav_menu .closebtn {
+     position: absolute;
+     top: 0;
+     right: 25px;
+     font-size: 36px;
+     margin-left: 50px;
+    }
+
+  /*Page footer, component across all pages*/
+   footer {
+      padding: 40px 20px;
+      background-color: #fcf9ee;
+    }
+
+    .footer-content {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr 1.2fr 1.5fr 1.2fr 120px;
+      gap: 20px;
+    }
+
+    .footer-col h4 {
+      margin: 0 0 16px 0;
+      font-size: 16px;
+      font-weight: bold;
+      color: #000;
+    }
+
+    .footer-col p {
+      margin: 0 0 12px 0;
+      font-size: 14px;
+      color: #000;
+      cursor: pointer;
+    }
+
+    .footer-col p.faded {
+      color: #f3f3f3;
+    }
+
+    .qr-card {
+      background: #ffffff;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .qr-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .qr-card span {
+      font-size: 12px;
+      font-weight: bold;
+      display: block;
+      margin-top: 6px;
+      color: #333;
+    }
+
+    /* On smaller screens, where height is less than 450px, change the style of the sidenav (less padding and a smaller font size) */
+   @media screen and (max-height: 450px) {
+    .nav_menu {padding-top: 15px;}
+    .nav_menu a {font-size: 18px;}
+    }  
+
+   </style>
