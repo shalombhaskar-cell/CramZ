@@ -1,1 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CramZ - CardZ</title>
+  
+  <style>
+    /* 1. GENERAL PAGE SETUP */
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #fdfbe6; /* Soft cream background */
+      margin: 0;
+      padding: 0;
+      color: #111;
+    }
 
+    /* 2. TOP HEADER BAR */
+    header {
+      background-color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 30px;
+      border-bottom: 2px solid #e0e0e0;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 26px;
+      font-weight: bold;
+    }
+
+    .logo img {
+      height: 60px;
+      width: auto;
+    }
+
+    .search-bar {
+      display: flex;
+      align-items: center;
+      background-color: #ffffff;
+      border: 1.5px solid #ccc;
+      border-radius: 20px;
+      padding: 6px 15px;
+      width: 40%;
+    }
+
+    .search-bar input {
+      border: none;
+      outline: none;
+      width: 100%;
+      font-size: 14px;
+    }
+
+    .profile-icon {
+      font-size: 28px;
+      cursor: pointer;
+    }
+
+    /* 3. MAIN CONTENT CONTAINER */
+    .container {
+      max-width: 1050px;
+      margin: 0 auto;
+      padding: 25px 30px;
+    }
+
+    /* TOP TITLE ROW */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+    }
+
+    .top-bar h1 {
+      font-size: 36px;
+      margin: 0;
+      font-weight: bold;
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 15px;
+    }
+
+    /* TAN PILL BUTTONS */
+    .tan-btn {
+      background-color: #d8b282; /* Golden tan color */
+      border: none;
+      border-radius: 25px;
+      padding: 10px 22px;
+      font-size: 13px;
+      font-weight: bold;
+      color: #111;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .tan-btn:hover {
+      background-color: #c9a170;
+    }
+
+    /* MAIN 2-COLUMN SECTION */
+    .main-section {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr; /* Card on left, stats on right */
+      gap: 30px;
+      margin-bottom: 25px;
+    }
+
+    /* LEFT SIDE: FLASHCARD AREA */
+    .card-column {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .flashcard {
+      width: 100%;
+      height: 280px;
+      background: linear-gradient(rgba(255,255,255,0.7), rgba(255,255,255,0.7)), 
+                  url('https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=600&auto=format&fit=crop');
+      background-size: cover;
+      background-position: center;
+      border-radius: 18px;
+      border: 1px solid #d0d0d0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+      cursor: pointer;
+      user-select: none;
+      position: relative;
+    }
+
+    .flashcard h2 {
+      font-size: 28px;
+      font-weight: 800;
+      color: #000;
+      margin: 0;
+      background: rgba(255, 255, 255, 0.9);
+      padding: 10px 20px;
+      border-radius: 8px;
+    }
+
+    .card-hint {
+      position: absolute;
+      bottom: 15px;
+      font-size: 12px;
+      color: #555;
+      font-weight: bold;
+      background: rgba(255, 255, 255, 0.8);
+      padding: 4px 10px;
+      border-radius: 10px;
+    }
+
+    /* BUTTONS BELOW FLASHCARD */
+    .card-controls {
+      display: flex;
+      gap: 20px;
+      margin-top: 25px;
+      width: 100%;
+      justify-content: space-between;
+    }
+
+    .card-controls .tan-btn {
+      flex: 1;
+      padding: 14px;
+      font-size: 14px;
+    }
+
+    /* RIGHT SIDE: STUDY STATISTICS */
+    .stats-column {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .stats-column h2 {
+      font-size: 20px;
+      font-weight: 800;
+      margin: 0 0 10px 0;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* PINK STAT BOXES */
+    .stat-box {
+      background-color: #f8c8d8; /* Soft pink color */
+      border-radius: 10px;
+      padding: 12px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .stat-title {
+      font-size: 13px;
+      font-weight: bold;
+      color: #333;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .stat-number {
+      font-size: 28px;
+      font-weight: 800;
+      color: #111;
+    }
+
+    /* PREVIOUS / NEXT BOTTOM BAR */
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #f7f3d6;
+      padding: 12px 20px;
+      border-radius: 30px;
+      margin-top: 20px;
+    }
+
+    /* 4.  FOOTER */
+    footer {
+      margin-top: 60px;
+      padding: 40px 20px;
+      background-color: #fdfbe6;
+      border-top: 1px solid #eae2c6;
+    }
+
+    .footer-content {
+      max-width: 1050px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr 1.2fr 1.5fr 1.2fr 120px;
+      gap: 20px;
+    }
+
+    .footer-col h4 {
+      margin: 0 0 16px 0;
+      font-size: 16px;
+      font-weight: bold;
+      color: #000;
+    }
+
+    .footer-col p {
+      margin: 0 0 12px 0;
+      font-size: 14px;
+      color: #000;
+      cursor: pointer;
+    }
+
+    .footer-col p.faded {
+      color: #ffffff;
+    }
+
+    .qr-card {
+      background: #ffffff;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .qr-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .qr-card span {
+      font-size: 12px;
+      font-weight: bold;
+      display: block;
+      margin-top: 6px;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP HEADER BAR -->
+  <header>
+    <div class="logo">
+      <img src="logo.png" alt="CramZ Logo"> 
+    </div>
+
+    <div class="search-bar">
+      <input type="text" placeholder="Cram flashcards, quizzes, courses">
+      
+    </div>
+    <div class="profile-icon">👤</div>
+  </header>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <div class="container">
+    
+    <!-- TOP ROW -->
+    <div class="top-bar">
+      <h1>CardZ</h1>
+      <div class="top-actions">
+        <button class="tan-btn">STUDY MODE</button>
+        <button class="tan-btn">ALL CARDS</button>
+      </div>
+    </div>
+
+    <!-- MAIN GRID -->
+    <div class="main-section">
+      
+      <!-- LEFT: FLASHCARD AREA -->
+      <div class="card-column">
+        
+        <!-- FLIP CARD -->
+        <div class="flashcard" onclick="flipCard()">
+          <h2 id="card-text">What does HTML stand for?</h2>
+          <div class="card-hint">💡 Click card to flip answer</div>
+        </div>
+
+        <!-- ACTION BUTTONS -->
+        <div class="card-controls">
+          <button class="tan-btn" onclick="markKnown()">I KNOW THIS</button>
+          <button class="tan-btn" onclick="resetProgress()">RESET PROGRESS</button>
+        </div>
+
+      </div>
+
+      <!-- RIGHT: STUDY STATISTICS -->
+      <div class="stats-column">
+        <h2>STUDY STATISTICS</h2>
+
+        <div class="stat-box">
+          <div class="stat-title">TOTAL CARDS</div>
+          <div class="stat-number" id="stat-total">40</div>
+        </div>
+
+        <div class="stat-box">
+          <div class="stat-title">MASTERED</div>
+          <div class="stat-number" id="stat-mastered">11</div>
+        </div>
+
+        <div class="stat-box">
+          <div class="stat-title">IN PROGRESS</div>
+          <div class="stat-number" id="stat-progress">21</div>
+        </div>
+
+        <div class="stat-box">
+          <div class="stat-title">NOT STARTED</div>
+          <div class="stat-number" id="stat-notstarted">8</div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- PREVIOUS / NEXT NAVIGATION BAR -->
+    <div class="nav-bar">
+      <button class="tan-btn" onclick="prevCard()">PREVIOUS</button>
+      <span id="card-count" style="font-weight: bold; font-size: 14px;">Card 1 of 40</span>
+      <button class="tan-btn" onclick="nextCard()">NEXT</button>
+    </div>
+
+  </div>
+
+  <!-- VISUAL FOOTER -->
+  <footer>
+    <div class="footer-content">
+      
+      <div class="footer-col">
+        <h4>About us</h4>
+        <p>About CramZ</p>
+        <p class="faded">How CramZ works</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>For students</h4>
+        <p>QuizZ</p>
+        <p>CourseZ</p>
+        <p>CardZ</p>
+        <p>GameZ</p>
+        <p>VlogZ</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <p>Help Centre</p>
+        <p>Sign up</p>
+        <p>Honour Code</p>
+        <p>Community guidelines</p>
+        <p>Terms</p>
+        <p>EULA</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Language</h4>
+        <p>English(UK)</p>
+      </div>
+
+      <div class="qr-card">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=CramZ" alt="QR Code">
+        <span>Get the app</span>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- SIMPLE JAVASCRIPT LOGIC -->
+  <script>
+    // Flashcards Data Array
+    const flashcards = [
+      { q: "What does HTML stand for?", a: "HyperText Markup Language" },
+      { q: "What does CSS stand for?", a: "Cascading Style Sheets" },
+      { q: "What does JS stand for?", a: "JavaScript" },
+      { q: "What is 7 × 8?", a: "56" },
+      { q: "What is Pythagoras' Theorem?", a: "a² + b² = c²" }
+    ];
+
+    let currentCardIndex = 0;
+    let showingAnswer = false;
+
+    // Stat variables matching your screenshot
+    let mastered = 11;
+    let inProgress = 21;
+    let notStarted = 8;
+    let total = 40;
+
+    // 1. Flip card between Question and Answer
+    function flipCard() {
+      const textElem = document.getElementById('card-text');
+      showingAnswer = !showingAnswer;
+
+      if (showingAnswer) {
+        textElem.innerText = flashcards[currentCardIndex].a;
+        textElem.style.color = "#0066cc"; // Change answer color to blue
+      } else {
+        textElem.innerText = flashcards[currentCardIndex].q;
+        textElem.style.color = "#000000";
+      }
+    }
+
+    // 2. Next Card
+    function nextCard() {
+      currentCardIndex = (currentCardIndex + 1) % flashcards.length;
+      showingAnswer = false;
+      updateCardUI();
+    }
+
+    // 3. Previous Card
+    function prevCard() {
+      currentCardIndex = (currentCardIndex - 1 + flashcards.length) % flashcards.length;
+      showingAnswer = false;
+      updateCardUI();
+    }
+
+    // 4. Update Card Text
+    function updateCardUI() {
+      const textElem = document.getElementById('card-text');
+      textElem.innerText = flashcards[currentCardIndex].q;
+      textElem.style.color = "#000000";
+      document.getElementById('card-count').innerText = "Card " + (currentCardIndex + 1) + " of " + total;
+    }
+
+    // 5. "I KNOW THIS" Button Handler
+    function markKnown() {
+      mastered++;
+      if (inProgress > 0) inProgress--;
+      
+      document.getElementById('stat-mastered').innerText = mastered;
+      document.getElementById('stat-progress').innerText = inProgress;
+      
+      alert("Nice job! Card marked as Mastered! 🎉");
+      nextCard();
+    }
+
+    // 6. "RESET PROGRESS" Button Handler
+    function resetProgress() {
+      mastered = 0;
+      inProgress = 0;
+      notStarted = 40;
+      
+      document.getElementById('stat-mastered').innerText = mastered;
+      document.getElementById('stat-progress').innerText = inProgress;
+      document.getElementById('stat-notstarted').innerText = notStarted;
+      
+      alert("Study statistics reset to 0! 🔄");
+    }
+  </script>
+
+</body>
+</html>
