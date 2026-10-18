@@ -153,9 +153,8 @@
       background-color: #72be9f;
     }
 
-    /* 5.  FOOTER */
-    footer {
-      margin-top: 50px;
+   /*Page footer, component across all pages*/
+   footer {
       padding: 40px 20px;
       background-color: #fcf9ee;
     }
@@ -207,6 +206,13 @@
       margin-top: 6px;
       color: #333;
     }
+
+    /* On smaller screens, where height is less than 450px, change the style of the sidenav (less padding and a smaller font size) */
+   @media screen and (max-height: 450px) {
+    .nav_menu {padding-top: 15px;}
+    .nav_menu a {font-size: 18px;}
+    }  
+
   </style>
 </head>
 <body>
