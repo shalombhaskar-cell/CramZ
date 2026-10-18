@@ -1,1 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CramZ - CourseZ</title>
+  
+  <style>
+    /* 1. GENERAL PAGE SETUP */
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #fdfbe6;
+      margin: 0;
+      padding: 0;
+      color: #111;
+    }
 
+    /* 2. TOP HEADER BAR */
+    header {
+      background-color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 30px;
+      border-bottom: 2px solid #e0e0e0;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 26px;
+      font-weight: bold;
+    }
+
+    .logo img {
+      height: 60px;
+      width: auto;
+    }
+
+    .search-bar {
+      display: flex;
+      align-items: center;
+      background-color: #ffffff;
+      border: 1.5px solid #ccc;
+      border-radius: 20px;
+      padding: 6px 15px;
+      width: 40%;
+    }
+
+    .search-bar input {
+      border: none;
+      outline: none;
+      width: 100%;
+      font-size: 14px;
+    }
+
+    .profile-icon {
+      font-size: 28px;
+      cursor: pointer;
+    }
+
+    /* 3. MAIN CONTENT CONTAINER */
+    .container {
+      max-width: 1050px;
+      margin: 0 auto;
+      padding: 25px 30px;
+    }
+
+    .page-title {
+      font-size: 32px;
+      font-weight: bold;
+      margin-bottom: 25px;
+    }
+
+    /* WELCOME ROW */
+    .welcome-section {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 40px;
+    }
+
+    .welcome-section h1 {
+      font-size: 48px;
+      margin: 0;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+
+    /* TAN PILL BUTTONS */
+    .action-buttons {
+      display: flex;
+      gap: 18px;
+    }
+
+    .tan-btn {
+      background-color: #d8b282;
+      border: none;
+      border-radius: 40px;
+      padding: 12px 20px;
+      font-size: 13px;
+      font-weight: bold;
+      color: #111;
+      cursor: pointer;
+      text-align: center;
+      line-height: 1.25;
+      width: 115px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tan-btn:hover {
+      background-color: #c9a170;
+    }
+
+    /* SECTION HEADINGS */
+    .section-title {
+      font-size: 20px;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+      margin: 35px 0 18px 0;
+      text-transform: uppercase;
+    }
+
+    /* COURSE CARDS GRID (3 COLUMNS) */
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .course-card {
+      background-color: #ffffff;
+      border: 1px solid #d0d0d0;
+      border-radius: 50px;
+      padding: 12px 18px 12px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .course-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    }
+
+    .course-info {
+      font-size: 20px;
+      font-weight: bold;
+      line-height: 1.25;
+      color: #111;
+      flex: 1;
+      padding-right: 10px;
+    }
+
+    .course-thumb {
+      width: 70px;
+      height: 65px;
+      border-radius: 14px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid #e0e0e0;
+    }
+
+    /* 4. DETAILED FOOTER */
+    footer {
+      margin-top: 60px;
+      padding: 40px 20px;
+      background-color: #fdfbe6;
+      border-top: 1px solid #eae2c6;
+    }
+
+    .footer-content {
+      max-width: 1050px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr 1.2fr 1.5fr 1.2fr 120px;
+      gap: 20px;
+    }
+
+    .footer-col h4 {
+      margin: 0 0 16px 0;
+      font-size: 16px;
+      font-weight: bold;
+      color: #000;
+    }
+
+    .footer-col p {
+      margin: 0 0 12px 0;
+      font-size: 14px;
+      color: #000;
+      cursor: pointer;
+    }
+
+    .footer-col p.faded {
+      color: #ffffff;
+    }
+
+    .qr-card {
+      background: #ffffff;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .qr-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .qr-card span {
+      font-size: 12px;
+      font-weight: bold;
+      display: block;
+      margin-top: 6px;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP HEADER BAR -->
+  <header>
+    <div class="logo">
+      <img src="logo.png" alt="CramZ Logo"> 
+    </div>
+
+    <div class="search-bar">
+      <input type="text" placeholder="Cram flashcards, quizzes, courses">
+      
+    </div>
+    <div class="profile-icon">👤</div>
+  </header>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <div class="container">
+    
+    <div class="page-title">CourseZ</div>
+
+    <!-- WELCOME USER ROW -->
+    <div class="welcome-section">
+      <h1>Welcome John</h1>
+      <div class="action-buttons">
+        <button class="tan-btn" onclick="continueLearning()">CONTINUE LEARNING</button>
+        <button class="tan-btn" onclick="showHoursStudied()">HOURS STUDIED</button>
+        <button class="tan-btn" onclick="showWeeklyGoal()">WEEKLY GOAL</button>
+      </div>
+    </div>
+
+    <!-- SECTION 1: COURSES FOR YOU -->
+    <div class="section-title">COURSES FOR YOU</div>
+    <div class="courses-grid">
+
+      <!-- Course 1: Trigonometry (Maths Is Fun) -->
+      <a class="course-card" href="https://www.mathsisfun.com/algebra/trigonometry.html" target="_blank">
+        <div class="course-info">Trigonometry<br>1.1</div>
+        <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=150&auto=format&fit=crop" class="course-thumb" alt="Trigonometry">
+      </a>
+
+      <!-- Course 2: Algebra 2.0 (BBC Bitesize) -->
+      <a class="course-card" href="https://www.bbc.co.uk/bitesize/topics/z234jxs" target="_blank">
+        <div class="course-info">Algebra 2.0</div>
+        <img src="https://images.unsplash.com/photo-1509228468518-180dd4864904?w=150&auto=format&fit=crop" class="course-thumb" alt="Algebra">
+      </a>
+
+      <!-- Course 3: Probability 4.3 (Wolfram MathWorld) -->
+      <a class="course-card" href="https://mathworld.wolfram.com/Probability.html" target="_blank">
+        <div class="course-info">Probability<br>4.3</div>
+        <img src="https://images.unsplash.com/photo-1596495578065-6e0763fa1178?w=150&auto=format&fit=crop" class="course-thumb" alt="Probability">
+      </a>
+
+    </div>
+
+    <!-- SECTION 2: TRENDING COURSES -->
+    <div class="section-title">TRENDING COURSES</div>
+    <div class="courses-grid">
+
+      <!-- Course 4: Economics (Investopedia) -->
+      <a class="course-card" href="https://www.investopedia.com/economics-4689800" target="_blank">
+        <div class="course-info">Economics</div>
+        <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=150&auto=format&fit=crop" class="course-thumb" alt="Economics">
+      </a>
+
+      <!-- Course 5: Analytical writing (Purdue OWL) -->
+      <a class="course-card" href="https://owl.purdue.edu/owl/general_writing/index.html" target="_blank">
+        <div class="course-info">Analytical<br>writing</div>
+        <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?w=150&auto=format&fit=crop" class="course-thumb" alt="Analytical writing">
+      </a>
+
+      <!-- Course 6: Finance (Harvard Online Learning) -->
+      <a class="course-card" href="https://online.hbs.edu/courses/finance-accounting/" target="_blank">
+        <div class="course-info">Finance</div>
+        <img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=150&auto=format&fit=crop" class="course-thumb" alt="Finance">
+      </a>
+
+    </div>
+
+  </div>
+
+  <!-- VISUAL FOOTER -->
+  <footer>
+    <div class="footer-content">
+      
+      <div class="footer-col">
+        <h4>About us</h4>
+        <p>About CramZ</p>
+        <p class="faded">How CramZ works</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>For students</h4>
+        <p>QuizZ</p>
+        <p>CourseZ</p>
+        <p>CardZ</p>
+        <p>GameZ</p>
+        <p>VlogZ</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <p>Help Centre</p>
+        <p>Sign up</p>
+        <p>Honour Code</p>
+        <p>Community guidelines</p>
+        <p>Terms</p>
+        <p>EULA</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Language</h4>
+        <p>English(UK)</p>
+      </div>
+
+      <div class="qr-card">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=CramZ" alt="QR Code">
+        <span>Get the app</span>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT FOR BUTTONS ON THE TOP -->
+  <script>
+    // Variables to track study stats
+    let hoursStudied = 4.5;
+    let weeklyGoal = 6.0;
+
+    // 1. CONTINUE LEARNING: Opens last course automatically
+    function continueLearning() {
+      alert("Resuming your last active course: Trigonometry 1.1! 📖");
+      window.open("https://www.mathsisfun.com/algebra/trigonometry.html", "_blank");
+    }
+
+    // 2. HOURS STUDIED: Shows current studied hours and lets user log new study time
+    function showHoursStudied() {
+      let addTime = prompt("⏱️ You have studied " + hoursStudied + " hours this week.\nHow many minutes of study would you like to log now?");
+      
+      if (addTime && !isNaN(addTime)) {
+        let addedHours = parseFloat(addTime) / 60;
+        hoursStudied = Math.round((hoursStudied + addedHours) * 10) / 10;
+        alert("Nice work! Your updated study total is now " + hoursStudied + " hours! 🎉");
+      }
+    }
+
+    // 3. WEEKLY GOAL: Shows a simple percentage progress bar
+    function showWeeklyGoal() {
+      let percent = Math.min(100, Math.round((hoursStudied / weeklyGoal) * 100));
+      alert("🎯 WEEKLY GOAL PROGRESS:\n" + hoursStudied + " / " + weeklyGoal + " Hours (" + percent + "% completed!)");
+    }
+  </script>
+
+</body>
+</html>
