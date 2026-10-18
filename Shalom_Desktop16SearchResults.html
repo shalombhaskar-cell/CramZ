@@ -150,6 +150,256 @@
     .nav_menu {padding-top: 15px;}
     .nav_menu a {font-size: 18px;}
     }  
+   main {
+    width: min(100% - 32px, 1000px);
+    margin: 18px auto 28px;
+    }
+
+   .results-heading {
+    margin: 0 0 14px;
+    font-size: 12px;
+    }
+  
+   .search-tabs {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid #b8bd83;
+    margin-bottom: 20px;
+    }
+
+   .tab {
+    padding: 8px 2px;
+    border: none;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    cursor: pointer;
+    color: #555;
+    font-size: 11px;
+    }
+
+    .tab:hover,
+    .tab.active {
+    color: #60682c;
+    border-bottom-color: #929b4e;
+    }
+
+   .results-section {
+    margin-bottom: 22px;
+    }
+
+   .section-h2 {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    }
+
+   .section-h2 h2 {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+    }
+
+   .view-all {
+    color: #7c6533;
+    font-size: 11px;
+    }
+
+   .view-all:hover {
+    text-decoration: underline;
+    }
+
+   .quiz-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    }
+
+   .quiz-card {
+    min-height: 110px;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    overflow: hidden;
+    font-size: 12px;
+    font-weight: bold;
+    }
+
+   .1, .4 {
+    background: linear-gradient(120deg, #b9b2cf, #e4d9e9);
+    }
+
+   .2 {
+    background: linear-gradient(120deg, #b5c3d5, #e2e6ed);
+    }
+
+   .3 {
+    background: linear-gradient(120deg, #d5c4d3, #f0dfe5);
+    }
+
+  .question-icon {
+    font-size: 38px;
+    }
+
+/* COURSE CARDS */
+   .course-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    }
+
+   .course-card {
+    min-height: 48px;
+    padding: 8px 10px;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    }
+
+    .course-card:hover,
+    .creator-card:hover {
+    outline: 1px solid #b8bd83;
+    }
+
+   .course-icon {
+    width: 45px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    background: #efeee7;
+    font-size: 20px;
+    }
+
+/* VLOG CARDS */
+   .vlog-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    }
+
+   .creator-card {
+    min-height: 65px;
+    padding: 10px;
+    background: white;
+    border: 1px solid #ddd;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    overflow-wrap: anywhere;
+    }
+
+   .avatar {
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 21px;
+    }
+
+   .avatar-yellow {
+    background: #f4d64b;
+    }
+
+   .avatar-blue {
+    background: #d3e0ed;
+    }
+
+   .game-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    }
+
+   .game-tile {
+    min-height: 75px;
+    display: grid;
+    place-items: center;
+    font-size: 25px;
+    font-weight: bold;
+    }
+
+   .1 {
+    background: #f1cc94;
+    }
+
+   .2 {
+    background: #f0e99b;
+    }
+
+   .3 {
+    background: #f8d9dd;
+    font-size: 18px;
+    }
+
+    .4 {
+    background: #a9dfb8;
+    }
+
+/* CARDZ RESOURCES */
+    .card-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    }
+
+   .card-deck {
+    min-width: 0;
+    min-height: 170px;
+    padding: 10px 7px;
+    background: #fff;
+    border: 1px solid #ddd5bd;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    }
+ 
+.card-deck h3 {
+    width: 100%;
+    min-height: 34px;
+    margin: 0 0 8px;
+    font-size: 11px;
+    overflow-wrap: anywhere;
+}
+
+.card-art {
+    width: 100%;
+    flex: 1;
+    min-height: 40px;
+    display: grid;
+    place-items: center;
+    font-size: 24px;
+    background: #fff9e9;
+}
+
+.rating {
+    margin: 8px 0;
+    color: #92772b;
+    font-size: 10px;
+}
+
+.start-button {
+    width: 100%;
+    padding: 7px 4px;
+    border: 1px solid #ded4b9;
+    border-radius: 3px;
+    background: #fff7dc;
+    cursor: pointer;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.start-button:hover {
+    background: #f0e5bd;
+}
+
+   
 </style>
 </head>
 <body>
@@ -179,6 +429,131 @@
     <span style="font-size:30px;cursor:pointer" onclick="openNav()">&#9776;</span>
 
  </header>
+
+ <main>
+  <p class="results-heading">
+   Results for <strong id="resultsQuery">""</strong>
+  </p>
+  
+  <section class="results-section" id="quizz">
+   <div class="section h2">
+    <h2>QuizZ</h2>
+    <a href="#">View All</a>
+   </div>
+   <div class="quiz-grid">
+    <a href="#" class="quiz-card 1">
+     <span>FIND<br>YOUR<br>LEARNING<br>STYLE</span>
+     <span class="question-icon"> </span>
+    </a>
+    <a href="#" class="quiz-card 2">
+     <span>MATH</span>
+     <span class="question-icon"> </span>
+    </a>
+    <a href="#" class="quiz-card 3">
+     <span>ENGLISH</span>
+     <span class="question-icon"> </span>
+    </a>
+    <a href="#" class="quiz-card 4">
+     <span>SCIENCE</span>
+     <span class="question-icon"> </span>
+    </a> 
+   </div>
+  </section>
+  
+  <section class="results-section" id="coursez">
+   <div class="section h2">
+    <h2>CourseZ</h2>
+    <a href="#">View All</a>
+   </div>
+   <div class="course-grid">
+    <a href="#" class="course-card 1">
+     <span>Trigonometry 1.1</span>
+     <span class="course-icon"> </span>
+    </a>
+    <a href="#" class="course-card 2">
+     <span>Algebra 2.0</span>
+     <span class="course-icon"> </span>
+    </a>
+    <a href="#" class="course-card 3">
+     <span>Probability 4.3</span>
+     <span class="course-icon"> </span>
+    </a>
+    <a href="#" class="course-card 4">
+     <span>Economics</span>
+     <span class="course-icon"> </span>
+    </a> 
+   </div>
+  </section>
+  
+  <section class="results-section" id="vlogz">
+   <div class="section h2">
+    <h2>VlogZ</h2>
+    <a href="#">View All</a>
+   </div>
+   <div class="vlog-grid">
+    <a href="#" class="creator-card 1">
+     <span img /span>
+     <span>John_studyvlogger123</span>
+    </a>
+    <a href="#" class="creator-card 2">
+     <span>img </span>
+     <span>Pingustudies_792</span>
+    </a> 
+   </div>
+  </section>
+  
+  <section class="results-section" id="gamez">
+   <div class="section h2">
+    <h2>GameZ</h2>
+    <a href="#">View All</a>
+   </div>
+   <div class="game-grid">
+    <a href="#" class="game-tile 1">T</a>
+    <a href="#" class="game-tile 2">x</a>
+    <a href="#" class="game-tile 3">a+b</a>
+    <a href="#" class="game-tile 4">△</a>
+   </div>
+  </section>
+  
+  <section class="results-section" id="cardz">
+   <div class="section h2">
+    <h2>CardZ</h2>
+    <a href="#">View All</a>
+   </div>
+   <div class="card-grid">
+    <article class="card-deck">
+     <h3>Programming Basics</h3>
+     <div class="card-art">💻</div>
+     <div class="rating">⭐⭐⭐</div>
+     <button class="start-button">START</button>
+    </article>
+
+    <article class="card-deck">
+     <h3>Art History</h3>
+     <div class="card-art">🎨</div>
+     <div class="rating">⭐⭐⭐</div>
+     <button class="start-button">START</button>
+    </article>
+
+    <article class="card-deck">
+     <h3>Around The World Trivia</h3>
+     <div class="card-art">🌍</div>
+     <div class="rating">⭐⭐⭐</div>
+     <button class="start-button">START</button>
+    </article>
+
+    <article class="card-deck">
+     <h3>Maths:Essential Formulae</h3>
+     <div class="card-art">π</div>
+     <div class="rating">⭐⭐⭐</div>
+     <button class="start-button">START</button>
+    </article>
+
+     
+   </div>
+  </section>
+ </main>
+ 
  <footer> 
   <div class="footer-content">
    <div class="footer-col">
