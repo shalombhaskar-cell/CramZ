@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>BrainZ - Quiz 6</title>
+  <style>
+    body {
+      background-color: #f5eaae;
+      font-family: Arial, sans-serif;
+      margin: 0;
+    }
+
+    /* Top Bar */
+    .top-bar {
+      background-color: white;
+      padding: 15px;
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    /* Main Section */
+    .main-content {
+      text-align: center;
+      margin-top: 30px;
+    }
+
+    .quiz-title {
+      font-size: 28px;
+      font-weight: bold;
+    }
+
+    .question-number {
+      color: gray;
+      margin-bottom: 20px;
+    }
+
+    /* Option Boxes */
+    .option-box {
+      background-color: white;
+      border: 2px solid black;
+      width: 400px;
+      padding: 15px;
+      margin: 10px auto;
+      border-radius: 15px;
+      text-align: left;
+    }
+
+    /* Buttons */
+    .button-container {
+      margin-top: 30px;
+      margin-bottom: 50px;
+    }
+
+    .btn {
+      background-color: white;
+      border: 1px solid black;
+      padding: 10px 25px;
+      text-decoration: none;
+      color: black;
+      font-weight: bold;
+      margin: 0 20px;
+      display: inline-block;
+      cursor: pointer;
+    }
+
+    /* Simple Footer */
+    .footer {
+      background-color: #f5eaae;
+      border-top: 1px solid black;
+      padding: 30px;
+      text-align: center;
+    }
+
+    .footer-box {
+      display: inline-block;
+      width: 150px;
+      vertical-align: top;
+      text-align: left;
+    }
+
+    .footer-box h4 {
+      margin-bottom: 10px;
+    }
+
+    .footer-box a {
+      display: block;
+      color: black;
+      text-decoration: none;
+      font-size: 13px;
+      margin-bottom: 5px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    CramZ
+  </div>
+
+  <div class="main-content">
+    <div class="quiz-title">Learning Style Quiz</div>
+    <div class="question-number">Question 6/6</div>
+
+    <h3>You feel confident when you can:</h3>
+
+    <div class="option-box">
+      <input type="radio" name="q6" value="visual" checked> Visualise the structure clearly
+    </div>
+
+    <div class="option-box">
+      <input type="radio" name="q6" value="auditory"> Explain it to someone
+    </div>
+
+    <div class="option-box">
+      <input type="radio" name="q6" value="kinesthetic"> Prove it in practice
+    </div>
+
+    <div class="button-container">
+      <a href="quiz5.html" class="btn">Previous</a>
+      <button onclick="calculateResult()" class="btn">Finish</button>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-box">
+      <h4>About us</h4>
+      <a href="#">About CramZ</a>
+      <a href="#">How CramZ works</a>
+    </div>
+
+    <div class="footer-box">
+      <h4>For students</h4>
+      <a href="#">QuizZ</a>
+      <a href="#">CourseZ</a>
+      <a href="#">CardZ</a>
+      <a href="#">GameZ</a>
+      <a href="#">VlogZ</a>
+    </div>
+
+    <div class="footer-box">
+      <h4>Resources</h4>
+      <a href="#">Help Centre</a>
+      <a href="#">Sign up</a>
+      <a href="#">Honour Code</a>
+      <a href="#">Terms</a>
+      <a href="#">EULA</a>
+    </div>
+
+    <div class="footer-box">
+      <h4>Language</h4>
+      <a href="#">English(UK)</a>
+    </div>
+  </div>
+
+  
+  <script>
+    function calculateResult() {
+      // In a real local multi-page flow without a server database, 
+      // you can read current selections or use browser local storage.
+      // For a simple student project, this checks the answers or defaults cleanly:
+      
+      let scores = { visual: 0, auditory: 0, kinesthetic: 0 };
+
+      // Check selections across questions if stored, or grab from current selected inputs
+      // Let's loop through q1 to q6 if they are saved, or read from standard radio groups:
+      for (let i = 1; i <= 6; i++) {
+        let selected = document.querySelector('input[name="q' + i + '"]:checked');
+        if (selected) {
+          scores[selected.value]++;
+        }
+      }
+
+      // Determine highest score type
+      let bestStyle = 'visual'; // default fallback
+      let maxScore = -1;
+
+      for (let style in scores) {
+        if (scores[style] > maxScore) {
+          maxScore = scores[style];
+          bestStyle = style;
+        }
+      }
+
+      // Redirect to the matching result page popup
+      if (bestStyle === 'auditory') {
+        window.location.href = 'auditory-result.html';
+      } else if (bestStyle === 'kinesthetic') {
+        window.location.href = 'kinesthetic-result.html';
+      } else {
+        window.location.href = 'visual-result.html';
+      }
+    }
+  </script>
+
+</body>
+</html>
