@@ -17,25 +17,22 @@
       color: black;
     }
 
-   header{
+    header{
       background-color: #ffffff;
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding: 12px 30px;
-      gap:15px;
-      width:100%;
     }
   
     .CramZ_logo {
       width: 110px;
       height: 50px;
-      flex-shrink:0;
     }
     .CramZ_logo img {
       width: 120%;
       height: 120%;
-      object-fit: contain;
+      object-fit: cover;
     }
     .search-box {
       display: flex;
@@ -53,6 +50,21 @@
       width: 100%;
       font-size: 14px;
     }
+
+.search-box button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    outline: none;
+    background: transparent;
+    margin-left: 8px;
+    cursor: pointer;
+}
+
+.search-box button svg {
+    display: block;
+}
      .sidebar-btn {
       cursor: pointer;
     }
@@ -64,7 +76,7 @@
       z-index: 1; /* Stay on top */
       top: 0; /* Stay at the top */
       right: 0;
-      background-color: #FAEAB1 /* Light Yellow*/
+      background-color: #FAEAB1 ; /* Light Yellow*/
       overflow-x: hidden; /* Disable horizontal scroll */
       padding-top: 60px; /* Place content 60px from the top */
       transition: 0.5s; /* 0.5 second transition effect to slide in the sidenav */
@@ -93,7 +105,6 @@
      font-size: 36px;
      margin-left: 50px;
     }
-    
   /*Page footer, component across all pages*/
    footer {
       padding: 40px 20px;
@@ -158,158 +169,249 @@
     .nav_menu a {font-size: 18px;}
     }  
 
-    .line {
-      width: 22px;
-      height: 3px;
-      background-color: #000000;
-      margin: 4px 0;
-      border-radius: 2px;
-    }
+        .hero {
+            text-align: center;
+            padding: 28px 18px 18px;
+            max-width: 650px;
+            margin: 0 auto;
+        }
 
-    .main-container {
-      text-align: center;
-      max-width: 800px;
-      margin: 0 auto;
-      padding-top: 40px;
-    }
+        .hero h1 {
+            margin: 40px 0 24px;
+            font-size:40px;
+        }
 
-    .main-title {
-      font-size: 38px;
-      margin-bottom: 15px;
-    }
+        .hero p {
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.5;
+            font-size: 16.5px;
+            text-align:center;
+        }
 
-    .description {
-      font-size: 15px;
-      line-height: 1.4;
-      margin-bottom: 25px;
-      padding: 0 10px;
-    }
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 62px;
+            margin-top: 25px;
+            margin-bottom:20px;
+        }
 
-    .button-group {
-      margin-bottom: 40px;
-    }
+        .button {
+            min-width: 105px;
+            padding: 19px 26px;
+            border-radius: 5px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 13.5px;
+        }
 
-    .btn {
-      padding: 10px 25px;
-      font-size: 14px;
-      font-weight: bold;
-      border-radius: 6px;
-      cursor: pointer;
-      margin: 0 5px;
-      text-decoration: none;
-      display: inline-block;
-    }
+        .button-light {
+            background: white;
+            border: 1px solid #ddd;
+        }
 
-    .btn-white {
-      background-color: #ffffff;
-      color: #000000;
-      border: 1px solid #000000;
-    }
+        .button-dark {
+            background: #292929;
+            color: white;
+        }
 
-    .btn-black {
-      background-color: #222222;
-      color: #ffffff;
-      border: 1px solid #222222;
-    }
+        /* FEATURE CARDS */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 10px ;
+            padding: 0 12px;
+            max-width: 2000px;
+            margin: 0 auto 10px;
+        }
 
-    .cards-container {
-      display: flex;
-      flex-direction:row;
-      align-items: center;
-      justify-content: center;
-      gap: 15px;
-    }
+        .feature-card {
+            position: relative;
+            display: block;
+            min-width: 0;
+            aspect-ratio: 1.25 / 1;
+            border-radius: 12px;
+            overflow: hidden;
+        }
 
-    .arrow {
-      font-size: 20px;
-      font-weight: bold;
-      cursor: pointer;
-      user-select: none;
-    }
+        .feature-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
 
-    .card {
-      width: 210px;
-      height: 240px;
-      border-radius: 15px;
-      padding: 15px;
-      text-align: left;
-    }
+        /* PROMOTIONAL SECTIONS */
+        .promo {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 18px 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+            margin-top:10px;
+        }
 
-    .card h2 {
-      font-size: 28px;
-      font-weight: bold;
-    }
+        .promo-text {
+            flex: 1;
+            min-width: 0;
+        }
 
-    .quizz {
-      background-color: #9fe2bf;
-    }
+        .promo h2 {
+            margin: 0 0 20px;
+            font-size: 28px;
+        }
 
-    .coursez {
-      background-color: #ffb3ba;
-    }
+        .promo p {
+            max-width: 330px;
+            margin: 0;
+            font-size: 16px;
+            line-height: 1.5  
+        }
 
-    .cardz {
-      background-color: #c0b2f0;
-    }
+        .promo-image {
+            flex: 0 1 48%;
+            min-width: 0;
+            margin-top:20px;
+        }
+
+        .promo-image img {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+        }
 
   </style>
   
   <title>CramZ - Home</title>
 </head>
 <body>
-
-  <div class="header-bar">
-    <div class="logo-text">CramZ</div>
-
-    <div class="search-box">
-      <input type="text" placeholder="Cram flashcards, quizzes, courses...">
-    </div>
+ <header>
+  <div class="CramZ_logo">
+    <a href="Desktop1_HomeScreen.html">
+    <img src="assets/CramZ Final Logo (Changed Colour Scheme).png" 
+     alt="CramZ">
+    </a>
+  </div>
     
-    <!--Shalom: I've added the following code for an animated side navigation -->
-    <div id="mySidenav" class="sidenav">
-      <a href="javascript:void(0)" class="closebtn"
-      onclick="closeNav()">
+
+<form class="search-box" id="searchForm">
+    <input
+        type="search"
+        id="searchInput"
+        placeholder="Cram flashcards, quizzes, courses..."
+        aria-label="Search CramZ"
+    >
+
+    <button type="submit" id="searchButton" aria-label="Search">
+        <svg xmlns="http://www.w3.org/2000/svg"
+             height="20px"
+             viewBox="0 -960 960 960"
+             width="20px"
+             fill="black">
+            <path d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"/>
+        </svg>
+    </button>
+</form>
+
+  <div id="mySidenav" class="nav_menu">
+   <a href="javascript:void(0)" class="closebtn"
+     onclick="closeNav()">
      <!--Shalom:this shows as an X symbol to close side nav --> &times;</a>
      <!--Shalom:for now the target links are blank, but when we code the other pages we can connect them -->
-     <a href="#">QuizZ</a>
-     <a href="#">CourseZ</a>
-     <a href="#">VlogZ</a>
-     <a href="#">GameZ</a>
-     <a href="#">CardZ</a>
-   </div>
+     <a href="Desktop2_QuizZ.html">QuizZ</a>
+     <a href="Desktop4_CourseZ.html">CourseZ</a>
+     <a href="Desktop3_VlogZ.html">VlogZ</a>
+     <a href="Desktop6_GameZ.html">GameZ</a>
+     <a href="Desktop5_CardZ.html">CardZ</a>
+  </div>
     <!--Shalom: This opens the side nav menu-->
     <span style="font-size:30px;cursor:pointer" onclick="openNav()">&#9776;</span>
 
-   </nav>
+ </header>
+ 
+    <main>
+        <!-- HERO -->
+        <section class="hero">
+            <h1>Do you study, or do you cram?</h1>
+            <p>
+                Find out now by taking our comprehensive, user tested, study style quiz. Whether you're a notemaker, a quiz-taker, or a flexible learner, sign up now to start cramming.
+            </p>
 
+            <div class="hero-buttons">
+                <a href="Desktop2_QuizZ.html" class="button button-light">
+                    Find out
+                </a>
+                <a href="Desktop4_CourseZ.html" class="button button-dark">
+                    Get started
+                </a>
+            </div>
+        </section>
 
-  </div>
+        <!-- FEATURE CARDS -->
+        <section class="feature-grid">
+            <a href="Desktop2_QuizZ.html" class="feature-card quiz-card">
+                <img src="assets/CramZ Home/QuizZ Card Home Screen (Changed Colour Scheme).png" alt="QuizZ">
+            </a>
 
-  <div class="main-container">
-    <h1 class="main-title">Do you study, or do you cram?</h1>
-    <p class="description">
-      Find out now by taking our comprehensive, user tested, study style quiz. Whether you are a notemaker, a quiztaker, or a flexible learner, sign up now to start cramming.
-    </p>
+            <a href="Desktop4_CourseZ.html" class="feature-card course-card">
+                <img src="assets/CramZ Home/CourseZ Card Home Screen (Changed Colour Scheme).png" alt="CourseZ">
+            </a>
 
-    <div class="button-group">
-      <a href="#" class="btn btn-white">Find style</a>
-      <a href="#" class="btn btn-black">Get started</a>
-    </div>
+            <a href="Desktop5_CardZ.html" class="feature-card cardz-card">
+                <img src="assets/CramZ Home/CardZ Card Home Screen (Changed Colour Scheme).png" alt="CardZ">
+            </a>
+        </section>
 
-      <div class="card quizz">
-        <img src="QuizZ Card Home Screen (Changed Colour Scheme)" alt=QuizZ Card></img>
-      </div>
+        <!-- PROMO 1 -->
+        <section class="promo">
+            <div class="promo-text">
+                <h2>Test your knowledge</h2>
+                <p>
+                    Turn your study material into quick quizzes
+                    and practise questions. Track your score and
+                    find what you need to revise.
+                </p>
+            </div>
+            <a href="Desktop2_QuizZ.html" class="promo-image">
+                <img src="assets/CramZ Home/QuizZ Promotion Home Page.png"
+                     alt="Students testing their knowledge">
+            </a>
+        </section>
 
-      <div class="card coursez">
-        <img src="CourseZ Card Home Screen (Changed Colour Scheme)" alt=CourseZ card></img>
-      </div>
+        <!-- PROMO 2 -->
+        <section class="promo">
+            <div class="promo-text">
+                <h2>Learn your way</h2>
+                <p>
+                    Organise your subjects into courses with
+                    topics, resources and study materials all in
+                    one place.
+                </p>
+            </div>
+            <a href="Desktop4_CourseZ.html" class="promo-image">
+                <img src="assets/CramZ Home/CourseZ Promotion Home Page.png"
+                     alt="Different ways to learn">
+            </a>
+        </section>
 
-      <div class="card cardz">
-        <img src="CardZ Card Home Screen (Changed Colour Scheme)" alt=CardZ card></img>
-      </div>
-
-  </div>
-   <footer> 
+        <!-- PROMO 3 -->
+        <section class="promo">
+            <div class="promo-text">
+                <h2>Study Smarter</h2>
+                <p>
+                    Create and review flashcards to memorise
+                    key terms, concepts and important information.
+                </p>
+            </div>
+            <a href="Desktop5_CardZ.html" class="promo-image">
+                <img src="assets/CramZ Home/CardZ Promotion Home Page.png"
+                     alt="Student studying with flashcards">
+            </a>
+        </section>
+    </main>
+ <footer> 
   <div class="footer-content">
    <div class="footer-col">
      <h4>About us</h4>
@@ -343,6 +445,7 @@
      <span>Get the app</span>
   </div>
  </div>
+</footer>
    <script>
     function openNav() {
   document.getElementById("mySidenav").style.width = "250px";
@@ -351,9 +454,29 @@
     function closeNav() {
   document.getElementById("mySidenav").style.width = "0";
 }
+    // Find the search bar elements
+    const searchForm = document.getElementById("searchForm");
+    const searchInput = document.getElementById("searchInput");
+
+    // Run when the user submits a search
+    searchForm.addEventListener("submit", function (event) {
+        // Stop the form from reloading the current page
+        event.preventDefault();
+
+        // Get the search text and remove extra spaces
+        const searchText = searchInput.value.trim();
+
+        // Only search if the input is not empty
+        if (searchText !== "") {
+            window.location.href =
+                "Desktop16_SearchResults.html?q=" +
+                encodeURIComponent(searchText);
+        }
+    });
   </script>
-</footer>
+
 </body>
 <!---->
 </html>
+
 
