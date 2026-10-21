@@ -3,18 +3,89 @@
 <head>
   <title>BrainZ - Quiz 4</title>
   <style>
-    body {
-      background-color: #f5eaae;
-      font-family: Arial, sans-serif;
+    /* Page Header, logo, search box, menu */
+    * {
+      box-sizing: border-box;
       margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+    body {
+      background-color: #f5eaae; 
+      color: #000000;
     }
 
-    /* Top Bar */
-    .top-bar {
-      background-color: white;
-      padding: 15px;
-      font-size: 24px;
-      font-weight: bold;
+    header {
+      background-color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 30px;
+    }
+  
+    .CramZ_logo {
+      width: 110px;
+      height: 50px;
+    }
+    .CramZ_logo img {
+      width: 120%;
+      height: 120%;
+      object-fit: cover;
+      cursor: pointer;
+    }
+    .search-box {
+      display: flex;
+      align-items: center;
+      background-color: #ffffff;
+      border: 1.5px solid #ccc;
+      border-radius: 20px;
+      padding: 6px 15px;
+      width: 55%;
+      margin-top: 10px;
+    } 
+    .search-box input {
+      border: none;
+      outline: none;
+      width: 100%;
+      font-size: 14px;
+    }
+    .sidebar-btn {
+      cursor: pointer;
+    }
+
+    /* Side navigation menu */
+    .nav_menu {
+      height: 100%;
+      width: 0;
+      position: fixed;
+      z-index: 1;
+      top: 0;
+      right: 0;
+      background-color: #f7fac3;
+      overflow-x: hidden;
+      padding-top: 60px;
+      transition: 0.5s;
+    }
+
+    .nav_menu a {
+      padding: 8px 8px 8px 32px;
+      text-decoration: none;
+      font-size: 25px;
+      color: #050505;
+      display: block;
+      transition: 0.3s;
+    }
+
+    .nav_menu a:hover {
+      color: #4d4d4d;
+    }
+
+    .nav_menu .closebtn {
+      position: absolute;
+      top: 0;
+      right: 25px;
+      font-size: 36px;
+      margin-left: 50px;
     }
 
     /* Main Section */
@@ -61,39 +132,90 @@
       display: inline-block;
     }
 
-    /* Simple Footer */
-    .footer {
-      background-color: #f5eaae;
+    /* Page footer */
+    footer {
+      padding: 40px 20px;
+      background-color: #fcf9ee;
       border-top: 1px solid black;
-      padding: 30px;
+    }
+
+    .footer-content {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr 1.2fr 1.5fr 1.2fr 120px;
+      gap: 20px;
+    }
+
+    .footer-col h4 {
+      margin: 0 0 16px 0;
+      font-size: 16px;
+      font-weight: bold;
+      color: #000;
+    }
+
+    .footer-col p {
+      margin: 0 0 12px 0;
+      font-size: 14px;
+      color: #000;
+      cursor: pointer;
+    }
+
+    .footer-col p.faded {
+      color: #777777;
+    }
+
+    .qr-card {
+      background: #ffffff;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      padding: 10px;
       text-align: center;
     }
 
-    .footer-box {
-      display: inline-block;
-      width: 150px;
-      vertical-align: top;
-      text-align: left;
-    }
-
-    .footer-box h4 {
-      margin-bottom: 10px;
-    }
-
-    .footer-box a {
+    .qr-card img {
+      width: 100%;
+      height: auto;
       display: block;
-      color: black;
-      text-decoration: none;
-      font-size: 13px;
-      margin-bottom: 5px;
+    }
+
+    .qr-card span {
+      font-size: 12px;
+      font-weight: bold;
+      display: block;
+      margin-top: 6px;
+      color: #333;
+    }
+
+    @media screen and (max-height: 450px) {
+      .nav_menu {padding-top: 15px;}
+      .nav_menu a {font-size: 18px;}
     }
   </style>
 </head>
 <body>
 
-  <div class="top-bar">
-    CramZ
-  </div>
+  <header>
+    <div class="CramZ_logo">
+      <img src="CramZ Final Logo (Changed Colour Scheme).png" alt="CramZ">
+    </div>
+      
+    <div class="search-box">
+     <input type="text" placeholder="Cram flashcards, quizzes, courses..."/>
+     <span><svg xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 -960 960 960" width="20px" fill="black"><path d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"/></svg></span>
+    </div>
+
+    <div id="mySidenav" class="nav_menu">
+     <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a>
+     <a href="#">QuizZ</a>
+     <a href="#">CourseZ</a>
+     <a href="#">VlogZ</a>
+     <a href="#">GameZ</a>
+     <a href="#">CardZ</a>
+    </div>
+    
+    <span style="font-size:30px;cursor:pointer" onclick="openNav()">&#9776;</span>
+  </header>
 
   <div class="main-content">
     <div class="quiz-title">Learning Style Quiz</div>
@@ -119,36 +241,49 @@
     </div>
   </div>
 
-  <div class="footer">
-    <div class="footer-box">
-      <h4>About us</h4>
-      <a href="#">About CramZ</a>
-      <a href="#">How CramZ works</a>
-    </div>
+  <footer> 
+    <div class="footer-content">
+     <div class="footer-col">
+       <h4>About us</h4>
+        <p>About CramZ</p>
+        <p class="faded">How CramZ works</p>
+     </div>
 
-    <div class="footer-box">
-      <h4>For students</h4>
-      <a href="#">QuizZ</a>
-      <a href="#">CourseZ</a>
-      <a href="#">CardZ</a>
-      <a href="#">GameZ</a>
-      <a href="#">VlogZ</a>
+     <div class="footer-col">
+       <h4>For students</h4>
+       <p>QuizZ</p>
+       <p>CourseZ</p>
+       <p>CardZ</p>
+       <p>GameZ</p>
+       <p>VlogZ</p>
+     </div>
+     <div class="footer-col">
+       <h4>Resources</h4>
+       <p>Help Centre</p>
+       <p>Sign up</p>
+       <p>Honour Code</p>
+       <p>Community guidelines</p>
+       <p>Terms</p>
+       <p>EULA</p>
+     </div>
+     <div class="footer-col">
+       <h4>Language</h4>
+       <p>English(UK)</p>
+     </div>
+     <div class="qr-card">
+       <img src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=CramZ" alt="QR Code">
+       <span>Get the app</span>
+     </div>
     </div>
+  </footer>
 
-    <div class="footer-box">
-      <h4>Resources</h4>
-      <a href="#">Help Centre</a>
-      <a href="#">Sign up</a>
-      <a href="#">Honour Code</a>
-      <a href="#">Terms</a>
-      <a href="#">EULA</a>
-    </div>
-
-    <div class="footer-box">
-      <h4>Language</h4>
-      <a href="#">English(UK)</a>
-    </div>
-  </div>
-
+  <script>
+    function openNav() {
+      document.getElementById("mySidenav").style.width = "250px";
+    }
+    function closeNav() {
+      document.getElementById("mySidenav").style.width = "0";
+    }
+  </script>
 </body>
 </html>
