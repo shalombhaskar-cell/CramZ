@@ -14,7 +14,7 @@
     }
    body {
       background-color: #fff8df; 
-      color: #000000;
+      color: black;
     }
 
    header{
@@ -23,16 +23,19 @@
       align-items: center;
       justify-content: space-between;
       padding: 12px 30px;
+      gap:15px;
+      width:100%;
     }
   
     .CramZ_logo {
       width: 110px;
       height: 50px;
+      flex-shrink:0;
     }
     .CramZ_logo img {
       width: 120%;
       height: 120%;
-      object-fit: cover;
+      object-fit: contain;
     }
     .search-box {
       display: flex;
@@ -197,78 +200,74 @@
     font-weight: 600;
     }
 
-   .view-all {
-    color: #7c6533;
+   .section-heading a {
+    color: #8F6430;
     font-size: 17px;
-    }
-
-   .view-all:hover {
     text-decoration: none;
     }
 
    .quiz-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-    margin-bottom:12px;
+    gap: 8px;
     }
 
    .quiz-card {
-    min-height: 115px;
-    padding: 12px;
+    position: relative;
+    height: 180px;
+    padding: 0;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    overflow: hidden;
-    font-size: 12px;
+    color: #111;
+    font-size: 9px;
     font-weight: bold;
-    }
+    text-align: center;
+    margin-bottom: 5px;
+    overflow: hidden;
+    border-radius:10px;
+}
 
-   .quiz-card one img {
-    object-fit:cover;
-    width:100%;
-    height:100%;
-    border-radius:8px;
-    }
+.quiz-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: initial;
+}
 
-   .quiz-card two img{
-    object-fit:cover;
-    width:100%;
-    height:100%;
-    border-radius:8px;
-    
-    }
-
-   .quiz-card three img {
-    object-fit:cover;
-    width:100%;
-    height:100%;
-    border-radius:8px;
-    }
-
-   .quiz-card four img {
-    object-fit:cover;
-    width:100%;
-    height:100%;
-    border-radius:8px;
-   }
-
-/* COURSE CARDS */
+.quiz-card span {
+    position: absolute;
+    z-index: 2;
+    top: 10px;
+    left: 10px;
+    max-width: calc(100% - 20px);
+    padding: 6px 9px;
+    border-radius: 5px;
+    color: #111;
+    font-size: 15px;
+    line-height: 1.2;
+    font-weight: 700;
+}
+/* CourseZ cards */
    .course-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
-    margin-bottom:12px;
     }
 
    .course-card {
-    min-height: 48px;
+    min-height: 80px;
     padding: 8px 10px;
     background: white;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
+    margin-bottom:20px;
+    border-radius:10px;
+    text-decoration:none;
+    color:black;
+    
     }
 
     .course-card:hover,
@@ -277,15 +276,21 @@
     }
 
    .course-icon {
-    width: 45px;
-    height: 30px;
+    width: 100px;
+    height: 65px;
     display: grid;
     place-items: center;
-    background: #efeee7;
     font-size: 20px;
     }
+   .course-icon img{
+    object-fit:cover;
+    width:100%;
+    height:100%;
+    border-radius:10px;
+    
+    }
 
-/* VLOG CARDS */
+/* VlogZ cards */
    .vlog-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -302,59 +307,72 @@
     align-items: center;
     gap: 10px;
     overflow-wrap: anywhere;
+    margin-bottom:20px;
+    border-radius:10px;
+    color:black;
+    text-decoration:none;
     }
 
+   .creator-card > span:first-child {
+    display: block;
+    flex: 0 0 64px;
+    width: 64px;
+    height: 64px;
+    overflow: hidden;
+    border-radius: 50%;
+   }
+
+   .creator-card img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+   }
+
    .avatar {
-    flex-shrink: 0;
-    width: 38px;
-    height: 38px;
+    width: 30px;
+    height: 30px;
     border-radius: 50%;
     display: grid;
     place-items: center;
     font-size: 21px;
     }
 
-   .avatar-yellow {
-    background: #f4d64b;
-    }
-
-   .avatar-blue {
-    background: #d3e0ed;
-    }
-
-   .game-grid {
+.game-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 10px;
-    margin-bottom:12px;
-    }
+    gap: 8px;
+}
 
-   .game-tile {
-    min-height: 75px;
+.game-tile {
+    min-height: 200px;
     display: grid;
     place-items: center;
-    font-size: 25px;
+    font-size: 30px;
     font-weight: bold;
-    }
+    text-decoration:none;
+    border-radius:10px;
+    color:black;
+}
 
-   .game-tile one {
+.game-one {
     background: #f1cc94;
-    }
+}
 
-   .game-tile two {
+.game-two {
     background: #f0e99b;
-    }
+}
 
-   .game-tile three {
+.game-three {
     background: #f8d9dd;
-    font-size: 18px;
-    }
+}
 
-    .game-tile four {
+.game-four {
     background: #a9dfb8;
-    }
+}
 
-/* CARDZ RESOURCES */
+/* CardZ  Cards */
     .card-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -363,7 +381,7 @@
     }
 
    .card-deck {
-    min-width: 0;
+    min-width: 50px;
     min-height: 170px;
     padding: 10px 7px;
     background: #fff;
@@ -372,46 +390,62 @@
     flex-direction: column;
     align-items: center;
     text-align: center;
+    margin-bottom:20px;
+    border-radius:10px;
+    position:relative;
     }
  
-.card-deck h3 {
+.card-deck h2 {
     width: 100%;
     min-height: 34px;
     margin: 0 0 8px;
-    font-size: 11px;
+    font-size: 15px;
     overflow-wrap: anywhere;
+    margin-top:15px;
 }
 
-.card-art {
+.card-info {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
     width: 100%;
-    flex: 1;
-    min-height: 40px;
-    display: grid;
-    place-items: center;
-    font-size: 24px;
-    background: #fff9e9;
+    margin: 8px 0;
+}
+
+.card-number {
+    margin: 0;
+    padding: 8px;
+    font-size: 12px;
+    background-color:#FAEAB1;
+    border-radius:10px;
 }
 
 .rating {
-    margin: 8px 0;
-    color: #92772b;
-    font-size: 10px;
+    position: static;
+    width: auto;
+    margin: 0;
+    font-size: 12px;
+    white-space: nowrap;
 }
 
 .start-button {
-    width: 100%;
-    padding: 7px 4px;
+    width: 70px;
+    padding: 15px 15px;
     border: 1px solid #ded4b9;
     border-radius: 3px;
     background: #fff7dc;
     cursor: pointer;
     font-size: 10px;
     font-weight: bold;
+    border-radius:50px;
+    height:70px;
 }
 
 .start-button:hover {
     background: #f0e5bd;
 }
+
 
    
 </style>
@@ -419,13 +453,15 @@
 <body>
  <header>
   <div class="CramZ_logo">
-    <img src="CramZ Final Logo (Changed Colour Scheme).png" 
-     alt="CramZ" onclick="logo()">
+    <a href="Desktop-1.html">
+    <img src="assets/CramZ Final Logo (Changed Colour Scheme).png" 
+     alt="CramZ">
+    </a>
   </div>
     
   <div class="search-box">
-   <input type="text" placeholder="Cram flashcards, quizzes, courses..."/>
-   <span><svg xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 -960 960 960" width="20px" fill="black"><path d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"/></svg></span>
+   <input type="text" id="searchInput" placeholder="Cram flashcards, quizzes, courses..."/>
+   <span id="searchButton"><svg xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 -960 960 960" width="20px" fill="black"><path d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"/></svg></span>
   </div>
 
   <div id="mySidenav" class="nav_menu">
@@ -465,19 +501,19 @@
    <div class="quiz-grid">
     <a href="#" class="quiz-card one">
      <span>FIND<br>YOUR<br>LEARNING<br>STYLE</span>
-     <span><img src="assets/Search Results/Question Card Search Results Page.png"></span>
+     <img src="assets/Search Results/Question Card Search Results Page.png">
     </a>
     <a href="#" class="quiz-card two">
      <span>MATH</span>
-     <span><img src="assets/Search Results/Question Card Search Results Page.png"></span>
+     <img src="assets/Search Results/Question Card Search Results Page.png">
     </a>
     <a href="#" class="quiz-card three">
      <span>ENGLISH</span>
-     <span><img src="assets/Search Results/Question Card Search Results Page.png"></span>
+     <img src="assets/Search Results/Question Card Search Results Page.png">
     </a>
     <a href="#" class="quiz-card four">
      <span>SCIENCE</span>
-     <span><img src="assets/Search Results/Question Card Search Results Page.png"></span>
+     <img src="assets/Search Results/Question Card Search Results Page.png">
     </a> 
    </div>
   </section>
@@ -490,19 +526,19 @@
    <div class="course-grid">
     <a href="#" class="course-card one">
      <span>Trigonometry 1.1</span>
-     <span class="course-icon"> </span>
+     <span class="course-icon"><img src="assets/CourseZ Trigonometry.jpeg"></span>
     </a>
     <a href="#" class="course-card two">
      <span>Algebra 2.0</span>
-     <span class="course-icon"> </span>
+     <span class="course-icon"><img src="assets/CourseZ Algebra.jpeg"> </span>
     </a>
     <a href="#" class="course-card three">
      <span>Probability 4.3</span>
-     <span class="course-icon"> </span>
+     <span class="course-icon"><img src="assets/CourseZ Probability.jpeg"></span>
     </a>
     <a href="#" class="course-card four">
      <span>Economics</span>
-     <span class="course-icon"> </span>
+     <span class="course-icon"><img src="assets/CourseZ Economics.jpeg"> </span>
     </a> 
    </div>
   </section>
@@ -514,11 +550,11 @@
    </div>
    <div class="vlog-grid">
     <a href="#" class="creator-card one">
-     <span img /span>
+     <span><img src="assets/duckavatar.png"></span>
      <span>John_studyvlogger123</span>
     </a>
     <a href="#" class="creator-card two">
-     <span>img </span>
+     <span><img src="assets/Pingu-avatar.png"></span>
      <span>Pingustudies_792</span>
     </a> 
    </div>
@@ -529,12 +565,12 @@
     <h2>GameZ</h2>
     <a href="#">View All</a>
    </div>
-   <div class="game-grid">
-    <a href="#" class="game-tile one">T</a>
-    <a href="#" class="game-tile two">x</a>
-    <a href="#" class="game-tile three">a+b</a>
-    <a href="#" class="game-tile four">△</a>
-   </div>
+    <div class="game-grid">
+     <a href="#" class="game-tile game-one">T</a>
+     <a href="#" class="game-tile game-two">x</a>
+     <a href="#" class="game-tile game-three">a+b</a>
+     <a href="#" class="game-tile game-four">△</a>
+    </div>
   </section>
   
   <section class="results-section" id="cardz">
@@ -544,30 +580,38 @@
    </div>
    <div class="card-grid">
     <article class="card-deck">
-     <h3>Programming Basics</h3>
-     <div class="card-art">💻</div>
+     <h2>Programming Basics</h2>
+   <div class="card-info">
+     <div class="card-number">58 terms</div>
      <div class="rating">⭐⭐⭐</div>
+   </div>
      <button class="start-button">START</button>
     </article>
 
     <article class="card-deck">
-     <h3>Art History</h3>
-     <div class="card-art">🎨</div>
+     <h2>Art History</h2>
+   <div class="card-info">
+     <div class="card-number">94 terms</div>
      <div class="rating">⭐⭐⭐</div>
+   </div>
      <button class="start-button">START</button>
     </article>
 
     <article class="card-deck">
-     <h3>Around The World Trivia</h3>
-     <div class="card-art">🌍</div>
+     <h2>Around The World Trivia</h2>
+   <div class="card-info">
+     <div class="card-number">25 terms</div>
      <div class="rating">⭐⭐⭐</div>
+   </div>
      <button class="start-button">START</button>
     </article>
 
     <article class="card-deck">
-     <h3>Maths:Essential Formulae</h3>
-     <div class="card-art">π</div>
+     <h2>Maths: Essential Formulae</h2>
+   <div class="card-info">
+     <div class="card-number">10 terms</div>
      <div class="rating">⭐⭐⭐</div>
+   </div>
      <button class="start-button">START</button>
     </article>
 
@@ -618,6 +662,21 @@
 
     function closeNav() {
   document.getElementById("mySidenav").style.width = "0";
+}
+
+
+const searchInput = document.getElementById("searchInput");
+const resultsQuery = document.getElementById("resultsQuery");
+
+// Read the search term from the URL
+const params = new URLSearchParams(window.location.search);
+const searchText = params.get("q");
+
+if (searchText) {
+    searchInput.value = searchText;
+    resultsQuery.textContent = '"' + searchText + '"';
+} else {
+    resultsQuery.textContent = '""';
 }
  </script>
  
