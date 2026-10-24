@@ -350,259 +350,1118 @@
 </head>
 <body>
 
-  <!-- Header Navigation -->
- <header>
-   <div class="CramZ_logo">
-    <img src="assets/CramZ Final Logo (Changed Colour Scheme).png" 
-     alt="CramZ" onclick="logo()">
-  </div>
-    
-  <div class="search-box">
-   <input type="text" placeholder="Cram flashcards, quizzes, courses..."/>
-   <span><svg xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 -960 960 960" width="20px" fill="black"><path d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"/></svg></span>
-  </div>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CramZ QuizZ Main Area</title>
 
-  <div class="profile_icon">
-   <img src="assets/profileicon.png"
-    alt="Profile">
-  </div>
- </header>
- 
-  <!-- Main Webpage Body -->
-  <div class="container">
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================
+       1. GLOBAL & BASE STYLES
+       ========================================================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    /* Soft cream theme background - strictly no dark backgrounds */
+    body {
+      background-color: #FAF6D9;
+      color: #2D2A26;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 30px 16px;
+    }
+
+    /* Outer Wrapper for Middle Content Area Only */
+    .cramz-container {
+      max-width: 960px;
+      width: 100%;
+    }
+
+    /* Section Page Title */
+    .page-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 34px;
+      font-weight: 800;
+      color: #2D2A26;
+      margin-bottom: 20px;
+      letter-spacing: -0.5px;
+    }
+
+    /* Grid Layout: Left Content (Main) vs Right Sidebar */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    /* ==========================================================
+       2. LEFT COLUMN - USER PROFILE & WIDGET & FEATURED QUIZZES
+       ========================================================== */
+    .left-column {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* White Card Base Container */
+    .card-box {
+      background-color: #FFFFFF;
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+    }
+
+    /* User Profile Row */
+    .user-profile-row {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    /* Yellow Duck Circle Avatar */
+    .duck-avatar-circle {
+      width: 120px;
+      height: 120px;
+      background-color: #F4C430;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(244, 196, 48, 0.3);
+    }
+
+    .duck-avatar-circle svg {
+      width: 92px;
+      height: 92px;
+    }
+
+    /* Profile Timer Container */
+    .profile-details {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* "John" Name Tag Pill Box */
+    .name-badge {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #F3E6CE;
+      padding: 4px 18px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 18px;
+      color: #2D2A26;
+      display: inline-block;
+      align-self: flex-start;
+    }
+
+    /* Progress Slider Bar */
+    .progress-bar-track {
+      width: 100%;
+      height: 10px;
+      background-color: #E6E1D5;
+      border-radius: 6px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .progress-bar-fill {
+      width: 100%;
+      height: 100%;
+      background-color: #8E8980;
+      border-radius: 6px;
+      transition: width 0.3s ease;
+    }
+
+    /* ----------------------------------------------------------
+       3. INTERACTIVE CLOCK & TIMER WIDGET
+       ---------------------------------------------------------- */
+    .clock-widget {
+      background-color: #E8D8B8;
+      border-radius: 10px;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: relative;
+    }
+
+    /* Widget Header / Mode Selector */
+    .widget-mode-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 600;
+      color: #6B6252;
+      margin-bottom: 2px;
+    }
+
+    .mode-toggle-btns {
+      display: flex;
+      gap: 6px;
+    }
+
+    .mode-btn {
+      background-color: rgba(255, 255, 255, 0.4);
+      border: none;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 700;
+      color: #4A4337;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .mode-btn.active {
+      background-color: #2D2A26;
+      color: #FFFFFF;
+    }
+
+    .clock-display-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .time-digits-container {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Individual Digit Input / Box */
+    .digit-box-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .digit-adjust-btn {
+      background: none;
+      border: none;
+      color: #5C5446;
+      font-size: 10px;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 0 4px;
+      user-select: none;
+    }
+
+    .digit-adjust-btn:hover {
+      color: #000;
+    }
+
+    .digit-box {
+      background-color: #FFFFFF;
+      border: 1px solid #D6C39B;
+      border-radius: 6px;
+      font-size: 26px;
+      font-weight: 800;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: #2D2A26;
+      width: 68px;
+      height: 42px;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05);
+    }
+
+    .digit-box input {
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: transparent;
+      text-align: center;
+      font-size: 26px;
+      font-weight: 800;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: #2D2A26;
+      outline: none;
+    }
+
+    .colon-separator {
+      font-size: 24px;
+      font-weight: 800;
+      color: #2D2A26;
+    }
+
+    /* AM / PM Toggle Box */
+    .ampm-toggle-box {
+      display: flex;
+      flex-direction: column;
+      border: 1px solid #C8B58F;
+      border-radius: 4px;
+      overflow: hidden;
+      font-size: 9px;
+      font-weight: 800;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .ampm-toggle-box span {
+      padding: 3px 7px;
+      text-align: center;
+      transition: all 0.2s ease;
+    }
+
+    .ampm-active {
+      background-color: #C8B58F;
+      color: #2D2A26;
+    }
+
+    .ampm-inactive {
+      background-color: #FAF4E8;
+      color: #A59B88;
+    }
+
+    /* Widget Footer Buttons */
+    .widget-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: #706758;
+      padding-top: 2px;
+    }
+
+    .widget-footer-labels {
+      display: flex;
+      gap: 50px;
+      margin-left: 20px;
+      font-size: 10px;
+    }
+
+    .widget-action-btns {
+      display: flex;
+      gap: 12px;
+      font-weight: 700;
+    }
+
+    .widget-btn {
+      background: none;
+      border: none;
+      font-size: 11px;
+      font-weight: 700;
+      color: #595042;
+      cursor: pointer;
+      padding: 2px 4px;
+      border-radius: 4px;
+    }
+
+    .widget-btn:hover {
+      color: #111111;
+      background-color: rgba(255, 255, 255, 0.4);
+    }
+
+    .widget-btn.start-btn {
+      color: #1E6B38;
+    }
+
+    .widget-btn.cancel-btn {
+      color: #A83232;
+    }
+
+    /* Section Divider */
+    .divider {
+      border: none;
+      border-top: 1px solid #EBE5CF;
+      margin: 18px 0 20px 0;
+    }
+
+    /* ==========================================================
+       4. FEATURED QUIZZES
+       ========================================================== */
+    .featured-heading {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      color: #2D2A26;
+      margin-bottom: 14px;
+      letter-spacing: 0.5px;
+    }
+
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    /* Quiz Cards - Grey Gradient */
+    .quiz-card {
+      background: linear-gradient(135deg, #B0B0B5 0%, #8E8E93 100%);
+      height: 98px;
+      border-radius: 10px;
+      padding: 12px;
+      text-decoration: none;
+      color: #FFFFFF;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    }
+
+    .quiz-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+    }
+
+    .quiz-card-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.25;
+      max-width: 78%;
+      text-transform: uppercase;
+    }
+
+    .quiz-card-subtitle {
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      opacity: 0.9;
+      display: block;
+    }
+
+    /* Question Mark Speech-Bubble Badge */
+    .question-badge {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      width: 36px;
+      height: 36px;
+      background-color: #FAF6ED;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #4A4640;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.12);
+    }
+
+    /* Speech Bubble Tip Effect */
+    .question-badge::after {
+      content: "";
+      position: absolute;
+      bottom: 0px;
+      left: 3px;
+      width: 0;
+      height: 0;
+      border-style: solid;
+      border-width: 6px 0 0 6px;
+      border-color: transparent transparent transparent #FAF6ED;
+    }
+
+    .mini-question-dot {
+      position: absolute;
+      top: -2px;
+      right: -2px;
+      width: 12px;
+      height: 12px;
+      background-color: #C0C0C5;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 8px;
+      color: #FFFFFF;
+      font-weight: bold;
+    }
+
+    /* ==========================================================
+       5. RIGHT COLUMN - LEADERBOARD & REWARDS
+       ========================================================== */
+    .sidebar-heading {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      text-align: center;
+      font-size: 16px;
+      font-weight: 800;
+      color: #2D2A26;
+      margin-bottom: 16px;
+      letter-spacing: 0.5px;
+    }
+
+    /* Leaderboard Gold/Tan Pill Items */
+    .leaderboard-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .leaderboard-pill {
+      background-color: #DFB06C;
+      border-radius: 24px;
+      padding: 5px 16px 5px 6px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #FFFFFF;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+      transition: transform 0.15s ease;
+    }
+
+    .leaderboard-pill:hover {
+      transform: translateX(2px);
+    }
+
+    .player-avatar-circle {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background-color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .player-avatar-circle svg {
+      width: 28px;
+      height: 28px;
+    }
+
+    .player-name-text {
+      flex: 1;
+      text-align: center;
+      margin-right: 22px;
+    }
+
+    /* 14 Gold Stars Inverted Pyramid (7 - 4 - 2 - 1) */
+    .rewards-pyramid {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 0;
+    }
+
+    .star-row {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+    }
+
+    .star-icon {
+      color: #ECC02B;
+      font-size: 21px;
+      line-height: 1;
+      filter: drop-shadow(0 1px 2px rgba(236, 192, 43, 0.3));
+    }
+
+    /* Status Banner for Audio/Timer Notification */
+    .timer-alert-banner {
+      display: none;
+      background-color: #2D2A26;
+      color: #ECC02B;
+      text-align: center;
+      padding: 8px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-top: 6px;
+      animation: pulse 1s infinite alternate;
+    }
+
+    @keyframes pulse {
+      0% { opacity: 0.8; }
+      100% { opacity: 1.0; }
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 768px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+      .quiz-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  
+  <div class="cramz-container">
+    
     <h1 class="page-title">QuizZ</h1>
 
     <div class="main-grid">
-      
-      <!-- Left Column -->
-      <div class="main-content">
+
+      <!-- LEFT COLUMN -->
+      <div class="left-column">
         
-        <!-- User Profile Card -->
-        <div class="user-card">
-          <div class="avatar-box"><img src="assets/duckavatar.png"></div>
-          <div class="user-details">
-            <div class="username-badge">John</div>
-            <div class="progress-bar-bg">
-              <div class="progress-bar-fill"></div>
-            </div
+        <!-- User Profile & Clock/Timer Card -->
+        <div class="card-box">
+          <div class="user-profile-row">
             
-            <div class="timer-display">
-              <div class="time-digits">00</div>
-              <span style="font-size: 20px; font-weight: bold;">:</span>
-              <div class="time-digits">00</div>
-              <div class="ampm-toggle">
-                <div>AM</div>
-                <div style="font-weight: bold;">PM</div>
-              </div>
-              <div class="timer-actions">
-                <span>Cancel</span> &nbsp; <span>OK</span>
-              </div>
+            <!-- Yellow Duck Avatar -->
+            <div class="duck-avatar-circle">
+              <svg viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="42" fill="#F4C430" />
+                <!-- Duck Eyes -->
+                <circle cx="36" cy="42" r="3.5" fill="#2D2A26" />
+                <circle cx="64" cy="42" r="3.5" fill="#2D2A26" />
+                <!-- Duck Beak -->
+                <path d="M 22 50 Q 50 50 78 50 Q 82 60 50 63 Q 18 60 22 50 Z" fill="#E07A5F" />
+              </svg>
             </div>
+
+            <!-- Profile & Interactive Clock Container -->
+            <div class="profile-details">
+              
+              <!-- John Name Tag -->
+              <div class="name-badge">John</div>
+              
+              <!-- Progress Slider Bar -->
+              <div class="progress-bar-track">
+                <div class="progress-bar-fill" id="progress-bar"></div>
+              </div>
+
+              <!-- Interactive Digital Clock / Study Timer Widget -->
+              <div class="clock-widget">
+                
+                <!-- Widget Mode Bar -->
+                <div class="widget-mode-bar">
+                  <span id="widget-status-text">⏱️ COUNTDOWN TIMER MODE</span>
+                  <div class="mode-toggle-btns">
+                    <button class="mode-btn active" id="btn-mode-timer" onclick="switchWidgetMode('timer')">Timer</button>
+                    <button class="mode-btn" id="btn-mode-clock" onclick="switchWidgetMode('clock')">Live Clock</button>
+                  </div>
+                </div>
+
+                <!-- Clock Digits Display -->
+                <div class="clock-display-row">
+                  <div class="time-digits-container">
+                    
+                    <!-- Hours Block -->
+                    <div class="digit-box-wrapper">
+                      <button class="digit-adjust-btn" onclick="adjustTime('hours', 1)">▲</button>
+                      <div class="digit-box" title="Click or use arrows to adjust hours">
+                        <input type="text" id="digit-hours" value="00" maxlength="2" onchange="onTimeInputChange()">
+                      </div>
+                      <button class="digit-adjust-btn" onclick="adjustTime('hours', -1)">▼</button>
+                    </div>
+
+                    <span class="colon-separator">:</span>
+
+                    <!-- Minutes Block -->
+                    <div class="digit-box-wrapper">
+                      <button class="digit-adjust-btn" onclick="adjustTime('minutes', 1)">▲</button>
+                      <div class="digit-box" title="Click or use arrows to adjust minutes">
+                        <input type="text" id="digit-minutes" value="20" maxlength="2" onchange="onTimeInputChange()">
+                      </div>
+                      <button class="digit-adjust-btn" onclick="adjustTime('minutes', -1)">▼</button>
+                    </div>
+
+                  </div>
+
+                  <!-- AM / PM Toggle Box -->
+                  <div class="ampm-toggle-box" onclick="toggleAMPM()" id="ampm-container" title="Click to toggle AM/PM">
+                    <span id="am-badge" class="ampm-active">AM</span>
+                    <span id="pm-badge" class="ampm-inactive">PM</span>
+                  </div>
+                </div>
+
+                <!-- Widget Footer Controls -->
+                <div class="widget-footer">
+                  <span>🕒</span>
+                  <div class="widget-footer-labels">
+                    <span>Hour</span>
+                    <span>Minute</span>
+                  </div>
+                  <div class="widget-action-btns">
+                    <button class="widget-btn cancel-btn" onclick="handleCancelBtn()">Cancel</button>
+                    <button class="widget-btn start-btn" id="ok-btn" onclick="handleOKBtn()">OK</button>
+                  </div>
+                </div>
+
+                <!-- Alert Banner when Timer Finishes -->
+                <div class="timer-alert-banner" id="timer-alert">
+                  🔔 TIME IS UP! Great study session!
+                </div>
+
+              </div>
+
+            </div>
+
           </div>
-        </div>
 
-        <!-- Featured Quizzes Grid (Each links directly to real online quizzes) -->
-        <h2 class="section-title">FEATURED QUIZZES</h2>
-        
-        <div class="quiz-grid">
-          <a href="https://quizizz.com/join" target="_blank" class="quiz-card">
-            <h3>MATH</h3>
-            <div class="question-badge">?</div>
-          </a>
+          <hr class="divider">
 
-          <a href="https://world-geography-games.com" target="_blank" class="quiz-card">
-            <h3>GEO</h3>
-            <div class="question-badge">?</div>
-          </a>
+          <!-- FEATURED QUIZZES SECTION -->
+          <h2 class="featured-heading">FEATURED QUIZZES</h2>
 
-          <a href="https://www.educationplanner.org/students/self-assessments/learning-styles-quiz.shtml" target="_blank" class="quiz-card">
-            <h3>FIND YOUR LEARNING STYLE</h3>
-            <div class="question-badge">?</div>
-          </a>
+          <div class="quiz-grid">
+            
+            <!-- 1. MATH -->
+            <a href="https://www.bbc.co.uk/bitesize/subjects/z826n39" target="_blank" class="quiz-card">
+              <span class="quiz-card-title">MATH</span>
+              <div class="question-badge">
+                <span class="mini-question-dot">?</span>
+                ?
+              </div>
+            </a>
 
-          <a href="https://www.cambridgeenglish.org/test-your-english/" target="_blank" class="quiz-card">
-            <h3>ENGLISH</h3>
-            <div class="question-badge">?</div>
-          </a>
+            <!-- 2. GEO -->
+            <a href="https://www.geoguessr.com/seterra/" target="_blank" class="quiz-card">
+              <span class="quiz-card-title">GEO</span>
+              <div class="question-badge">
+                <span class="mini-question-dot">?</span>
+                ?
+              </div>
+            </a>
 
-          <a href="https://www.historyextra.com/quizzes/" target="_blank" class="quiz-card">
-            <h3>HISTORY</h3>
-            <div class="question-badge">?</div>
-          </a>
+            <!-- 3. FIND YOUR LEARNING STYLE -->
+            <a href="http://www.educationplanner.org/students/self-assessments/learning-styles-quiz.shtml" target="_blank" class="quiz-card">
+              <span class="quiz-card-title">FIND YOUR <span class="quiz-card-subtitle">LEARNING STYLE</span></span>
+              <div class="question-badge">
+                <span class="mini-question-dot">?</span>
+                ?
+              </div>
+            </a>
 
-          <a href="https://quizlet.com" target="_blank" class="quiz-card">
-            <h3>SCIENCE</h3>
-            <div class="question-badge">?</div>
-          </a>
+            <!-- 4. ENGLISH -->
+            <a href="https://www.bbc.co.uk/bitesize/subjects/zg9d7ty" target="_blank" class="quiz-card">
+              <span class="quiz-card-title">ENGLISH</span>
+              <div class="question-badge">
+                <span class="mini-question-dot">?</span>
+                ?
+              </div>
+            </a>
+
+            <!-- 5. HISTORY -->
+            <a href="https://www.bbc.co.uk/bitesize/subjects/zk26n39" target="_blank" class="quiz-card">
+              <span class="quiz-card-title">HISTORY</span>
+              <div class="question-badge">
+                <span class="mini-question-dot">?</span>
+                ?
+              </div>
+            </a>
+
+            <!-- 6. SCIENCE -->
+            <a href="https://www.bbc.co.uk/bitesize/subjects/z7nygk7" target="_blank" class="quiz-card">
+              <span class="quiz-card-title">SCIENCE</span>
+              <div class="question-badge">
+                <span class="mini-question-dot">?</span>
+                ?
+              </div>
+            </a>
+
+          </div>
+
         </div>
 
       </div>
 
-      <!-- Right Sidebar Column -->
-      <div class="sidebar-section">
-        
-        <h3 class="leaderboard-title">LEADER BOARD</h3>
-        
-        <div class="leaderboard-list">
-          <div class="leader-pill">
-            <div class="leader-avatar">👧</div>
-            <span>Mary</span>
-          </div>
-          <div class="leader-pill">
-            <div class="leader-avatar">👩</div>
-            <span>Susana</span>
-          </div>
-          <div class="leader-pill">
-            <div class="leader-avatar">👦</div>
-            <span>Jake</span>
-          </div>
-          <div class="leader-pill">
-            <div class="leader-avatar">👧</div>
-            <span>Lara</span>
-          </div>
-        </div>
+      <!-- RIGHT COLUMN - LEADERBOARD & REWARDS -->
+      <div class="right-column">
+        <div class="card-box">
+          
+          <!-- Leaderboard -->
+          <h3 class="sidebar-heading">LEADER BOARD</h3>
+          <div class="leaderboard-list">
+            
+            <!-- Mary -->
+            <div class="leaderboard-pill">
+              <div class="player-avatar-circle">
+                <svg viewBox="0 0 36 36">
+                  <circle cx="18" cy="18" r="18" fill="#FAD0C4"/>
+                  <circle cx="18" cy="14" r="7" fill="#8B4513"/>
+                  <circle cx="18" cy="30" r="10" fill="#E27D60"/>
+                </svg>
+              </div>
+              <span class="player-name-text">Mary</span>
+            </div>
 
-        <h3 class="rewards-title">REWARDS FOR TODAY</h3>
-        
-        <div class="star-pyramid">
-          <div class="star-row">⭐⭐⭐⭐⭐⭐⭐</div>
-          <div class="star-row">⭐⭐⭐⭐</div>
-          <div class="star-row">⭐⭐</div>
-          <div class="star-row">⭐</div>
-        </div>
+            <!-- Susana -->
+            <div class="leaderboard-pill">
+              <div class="player-avatar-circle">
+                <svg viewBox="0 0 36 36">
+                  <circle cx="18" cy="18" r="18" fill="#FFE4B5"/>
+                  <circle cx="18" cy="14" r="7" fill="#DAA520"/>
+                  <circle cx="18" cy="30" r="10" fill="#85DCB0"/>
+                </svg>
+              </div>
+              <span class="player-name-text">Susana</span>
+            </div>
 
+            <!-- Jake -->
+            <div class="leaderboard-pill">
+              <div class="player-avatar-circle">
+                <svg viewBox="0 0 36 36">
+                  <circle cx="18" cy="18" r="18" fill="#C3E0E5"/>
+                  <circle cx="18" cy="14" r="7" fill="#41729F"/>
+                  <circle cx="18" cy="30" r="10" fill="#274472"/>
+                </svg>
+              </div>
+              <span class="player-name-text">Jake</span>
+            </div>
+
+            <!-- Lara -->
+            <div class="leaderboard-pill">
+              <div class="player-avatar-circle">
+                <svg viewBox="0 0 36 36">
+                  <circle cx="18" cy="18" r="18" fill="#E5D0E3"/>
+                  <circle cx="18" cy="14" r="7" fill="#6C5B7B"/>
+                  <circle cx="18" cy="30" r="10" fill="#C06C84"/>
+                </svg>
+              </div>
+              <span class="player-name-text">Lara</span>
+            </div>
+
+          </div>
+
+          <!-- Rewards For Today -->
+          <h3 class="sidebar-heading">REWARDS FOR TODAY</h3>
+          <div class="rewards-pyramid">
+            
+            <!-- Row 1: 7 Stars -->
+            <div class="star-row">
+              <span class="star-icon">★</span>
+              <span class="star-icon">★</span>
+              <span class="star-icon">★</span>
+              <span class="star-icon">★</span>
+              <span class="star-icon">★</span>
+              <span class="star-icon">★</span>
+              <span class="star-icon">★</span>
+            </div>
+
+            <!-- Row 2: 4 Stars -->
+            <div class="star-row">
+              <span class="star-icon">★</span>
+              <span class="star-icon">★</span>
+              <span class="star-icon">★</span>
+              <span class="star-icon">★</span>
+            </div>
+
+            <!-- Row 3: 2 Stars -->
+            <div class="star-row">
+              <span class="star-icon">★</span>
+              <span class="star-icon">★</span>
+            </div>
+
+            <!-- Row 4: 1 Star -->
+            <div class="star-row">
+              <span class="star-icon">★</span>
+            </div>
+
+          </div>
+
+        </div>
       </div>
 
     </div>
   </div>
 
-  <!-- Footer Section -->
-  <footer>
-    <div class="footer-content">
-      <div class="footer-col">
-        <h4>About us</h4>
-        <ul>
-          <li><a href="#">About CramZ</a></li>
-        </ul>
-      </div>
-
-      <div class="footer-col">
-        <h4>For students</h4>
-        <ul>
-          <li><a href="#">QuizZ</a></li>
-          <li><a href="#">CourseZ</a></li>
-          <li><a href="#">CardZ</a></li>
-          <li><a href="#">GameZ</a></li>
-          <li><a href="#">VlogZ</a></li>
-        </ul>
-      </div>
-
-      <div class="footer-col">
-        <h4>Resources</h4>
-        <ul>
-          <li><a href="#">Help Centre</a></li>
-          <li><a href="#">Sign up</a></li>
-          <li><a href="#">Honour Code</a></li>
-          <li><a href="#">Community guidelines</a></li>
-          <li><a href="#">Terms</a></li>
-          <li><a href="#">EULA</a></li>
-        </ul>
-      </div>
-
-      <div class="footer-col">
-        <h4>Language</h4>
-        <ul>
-          <li><a href="#">English(UK)</a></li>
-        </ul>
-      </div>
-
-      <div class="qr-box">
-        <img class="qr-code" src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=https://cramz.example.com" alt="QR Code">
-        <div class="qr-text">Get the app</div>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Javascript for the timer -->
+  <!-- =================  JAVASCRIPT ================= -->
   <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      const timeDigits = document.querySelectorAll('.time-digits');
-      const minDisplay = timeDigits[0];
-      const secDisplay = timeDigits[1];
-      const cancelBtn = document.querySelectorAll('.timer-actions span')[0];
-      const okBtn = document.querySelectorAll('.timer-actions span')[1];
-      const amPmDivs = document.querySelectorAll('.ampm-toggle div');
+    /* ----------------------------------------------------------
+       STATE VARIABLES
+       ---------------------------------------------------------- */
+    let currentMode = 'timer'; // 'timer' or 'clock'
+    let isTimerRunning = false;
+    let timerInterval = null;
+    let liveClockInterval = null;
 
-      let totalSeconds = 20 * 60; // Default 20:00 countdown
-      let timerInterval = null;
-      let isRunning = false;
+    let timerTotalSeconds = 20 * 60; // Default 20 minutes
+    let timerRemainingSeconds = 20 * 60;
+    let isAM = true;
 
-      // Enable pointer cursor for interactive elements
-      cancelBtn.style.cursor = 'pointer';
-      okBtn.style.cursor = 'pointer';
-      amPmDivs.forEach(div => div.style.cursor = 'pointer');
+    // DOM Elements
+    const digitHours = document.getElementById('digit-hours');
+    const digitMinutes = document.getElementById('digit-minutes');
+    const amBadge = document.getElementById('am-badge');
+    const pmBadge = document.getElementById('pm-badge');
+    const okBtn = document.getElementById('ok-btn');
+    const progressBar = document.getElementById('progress-bar');
+    const timerAlert = document.getElementById('timer-alert');
+    const widgetStatusText = document.getElementById('widget-status-text');
 
-      function updateDisplay() {
-        const mins = Math.floor(totalSeconds / 60);
-        const secs = totalSeconds % 60;
-        minDisplay.textContent = String(mins).padStart(2, '0');
-        secDisplay.textContent = String(secs).padStart(2, '0');
-      }
+    /* ----------------------------------------------------------
+       WEB AUDIO API - CHIME SOUND GENERATOR
+       ---------------------------------------------------------- */
+    function playChimeSound() {
+      try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioContext();
 
-      function startTimer() {
-        if (isRunning) return;
-        isRunning = true;
-        timerInterval = setInterval(() => {
-          if (totalSeconds > 0) {
-            totalSeconds--;
-            updateDisplay();
-          } else {
-            clearInterval(timerInterval);
-            isRunning = false;
-            okBtn.textContent = 'OK';
-            alert('Time is up!');
-          }
-        }, 1000);
-      }
+        // High pitch pleasant notification bell notes
+        const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+        notes.forEach((freq, index) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
 
-      function pauseTimer() {
-        clearInterval(timerInterval);
-        isRunning = false;
-      }
+          osc.type = 'sine';
+          osc.frequency.value = freq;
 
-      function resetTimer() {
-        clearInterval(timerInterval);
-        isRunning = false;
-        totalSeconds = 20 * 60;
-        updateDisplay();
-      }
+          const startTime = ctx.currentTime + (index * 0.15);
+          gain.gain.setValueAtTime(0.3, startTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, startTime + 0.5);
 
-      // OK button starts and pauses the countdown
-      okBtn.addEventListener('click', () => {
-        if (!isRunning) {
-          startTimer();
-          okBtn.textContent = 'Pause';
-        } else {
-          pauseTimer();
-          okBtn.textContent = 'OK';
-        }
-      });
+          osc.connect(gain);
+          gain.connect(ctx.destination);
 
-      // Cancel button resets the countdown back to 20:00
-      cancelBtn.addEventListener('click', () => {
-        resetTimer();
-        okBtn.textContent = 'OK';
-      });
-
-      // AM / PM selector toggle
-      amPmDivs.forEach(div => {
-        div.addEventListener('click', () => {
-          amPmDivs.forEach(d => d.style.fontWeight = 'normal');
-          div.style.fontWeight = 'bold';
+          osc.start(startTime);
+          osc.stop(startTime + 0.5);
         });
-      });
-    });
+      } catch (err) {
+        console.log("Audio play blocked by browser:", err);
+      }
+    }
+
+    /* ----------------------------------------------------------
+       FORMAT HELPERS
+       ---------------------------------------------------------- */
+    function padZero(num) {
+      return num < 10 ? '0' + num : num;
+    }
+
+    function updateDigitsDisplay(hrs, mins) {
+      digitHours.value = padZero(hrs);
+      digitMinutes.value = padZero(mins);
+    }
+
+    /* ----------------------------------------------------------
+       WIDGET MODE SWITCHER (Timer vs Live Clock)
+       ---------------------------------------------------------- */
+    function switchWidgetMode(mode) {
+      currentMode = mode;
+
+      document.getElementById('btn-mode-timer').classList.toggle('active', mode === 'timer');
+      document.getElementById('btn-mode-clock').classList.toggle('active', mode === 'clock');
+
+      if (mode === 'clock') {
+        // Stop timer countdown if switching to live clock
+        pauseTimer();
+        widgetStatusText.innerText = "🕒 REAL-TIME CLOCK MODE";
+        okBtn.innerText = "OK";
+        startLiveClock();
+      } else {
+        // Switch back to timer mode
+        if (liveClockInterval) clearInterval(liveClockInterval);
+        widgetStatusText.innerText = "⏱️ COUNTDOWN TIMER MODE";
+        updateTimerDisplayFromRemaining();
+      }
+    }
+
+    /* ----------------------------------------------------------
+       LIVE CLOCK LOGIC
+       ---------------------------------------------------------- */
+    function startLiveClock() {
+      if (liveClockInterval) clearInterval(liveClockInterval);
+
+      function updateClock() {
+        if (currentMode !== 'clock') return;
+
+        const now = new Date();
+        let hrs = now.getHours();
+        let mins = now.getMinutes();
+
+        // AM / PM Check
+        isAM = hrs < 12;
+        hrs = hrs % 12;
+        hrs = hrs ? hrs : 12; // 0 becomes 12
+
+        updateDigitsDisplay(hrs, mins);
+        updateAMPMDisplay();
+
+        // Progress bar represents progress through current minute (0-60s)
+        const secs = now.getSeconds();
+        const pct = (secs / 60) * 100;
+        progressBar.style.width = pct + '%';
+      }
+
+      updateClock();
+      liveClockInterval = setInterval(updateClock, 1000);
+    }
+
+    /* ----------------------------------------------------------
+       COUNTDOWN TIMER LOGIC
+       ---------------------------------------------------------- */
+    function handleOKBtn() {
+      // Allow user sound activation on button tap
+      playChimeSound();
+
+      if (currentMode === 'clock') {
+        // If in clock mode, pressing OK switches back to timer mode and starts countdown
+        switchWidgetMode('timer');
+        startTimer();
+        return;
+      }
+
+      if (isTimerRunning) {
+        pauseTimer();
+      } else {
+        startTimer();
+      }
+    }
+
+    function startTimer() {
+      if (timerRemainingSeconds <= 0) {
+        // Reset timer if ended
+        readInputToTimerSeconds();
+      }
+
+      isTimerRunning = true;
+      okBtn.innerText = "PAUSE";
+      okBtn.style.color = "#C87000";
+      timerAlert.style.display = "none";
+
+      if (timerInterval) clearInterval(timerInterval);
+
+      timerInterval = setInterval(() => {
+        if (timerRemainingSeconds > 0) {
+          timerRemainingSeconds--;
+          updateTimerDisplayFromRemaining();
+        } else {
+          // Timer finished
+          pauseTimer();
+          timerAlert.style.display = "block";
+          playChimeSound();
+        }
+      }, 1000);
+    }
+
+    function pauseTimer() {
+      isTimerRunning = false;
+      if (timerInterval) clearInterval(timerInterval);
+      okBtn.innerText = "START";
+      okBtn.style.color = "#1E6B38";
+    }
+
+    function handleCancelBtn() {
+      pauseTimer();
+      timerAlert.style.display = "none";
+      // Reset back to 20:00 default
+      timerTotalSeconds = 20 * 60;
+      timerRemainingSeconds = 20 * 60;
+      updateTimerDisplayFromRemaining();
+    }
+
+    function updateTimerDisplayFromRemaining() {
+      const hrs = Math.floor(timerRemainingSeconds / 3600);
+      const mins = Math.floor((timerRemainingSeconds % 3600) / 60);
+
+      updateDigitsDisplay(hrs, mins);
+
+      // Update progress bar fill ratio
+      if (timerTotalSeconds > 0) {
+        const pct = (timerRemainingSeconds / timerTotalSeconds) * 100;
+        progressBar.style.width = Math.max(0, pct) + '%';
+      } else {
+        progressBar.style.width = '0%';
+      }
+    }
+
+    /* ----------------------------------------------------------
+       TIME MANUAL ADJUSTMENTS (+ / -)
+       ---------------------------------------------------------- */
+    function adjustTime(type, amount) {
+      if (currentMode === 'clock') return; // Digits fixed to live system time in clock mode
+
+      let hrs = parseInt(digitHours.value) || 0;
+      let mins = parseInt(digitMinutes.value) || 0;
+
+      if (type === 'hours') {
+        hrs = Math.max(0, Math.min(23, hrs + amount));
+      } else if (type === 'minutes') {
+        mins = mins + amount;
+        if (mins >= 60) {
+          mins = 0;
+          hrs = Math.min(23, hrs + 1);
+        } else if (mins < 0) {
+          mins = 59;
+          hrs = Math.max(0, hrs - 1);
+        }
+      }
+
+      updateDigitsDisplay(hrs, mins);
+      readInputToTimerSeconds();
+    }
+
+    function onTimeInputChange() {
+      let hrs = parseInt(digitHours.value) || 0;
+      let mins = parseInt(digitMinutes.value) || 0;
+
+      hrs = Math.max(0, Math.min(23, hrs));
+      mins = Math.max(0, Math.min(59, mins));
+
+      updateDigitsDisplay(hrs, mins);
+      readInputToTimerSeconds();
+    }
+
+    function readInputToTimerSeconds() {
+      const hrs = parseInt(digitHours.value) || 0;
+      const mins = parseInt(digitMinutes.value) || 0;
+
+      timerTotalSeconds = (hrs * 3600) + (mins * 60);
+      if (timerTotalSeconds === 0) timerTotalSeconds = 60; // minimum fallback 1 min
+      timerRemainingSeconds = timerTotalSeconds;
+
+      progressBar.style.width = '100%';
+    }
+
+    /* ----------------------------------------------------------
+       AM / PM TOGGLE
+       ---------------------------------------------------------- */
+    function toggleAMPM() {
+      isAM = !isAM;
+      updateAMPMDisplay();
+    }
+
+    function updateAMPMDisplay() {
+      if (isAM) {
+        amBadge.className = 'ampm-active';
+        pmBadge.className = 'ampm-inactive';
+      } else {
+        amBadge.className = 'ampm-inactive';
+        pmBadge.className = 'ampm-active';
+      }
+    }
+
+    /* ----------------------------------------------------------
+       INIT ON PAGE LOAD
+       ---------------------------------------------------------- */
+    window.onload = function() {
+      // Set initial timer state to 20:00
+      updateTimerDisplayFromRemaining();
+      updateAMPMDisplay();
+    };
   </script>
+
+</body>
+</html>
 
 </body>
 </html>
