@@ -228,32 +228,50 @@
   </style>
 </head>
 <body>
-<header>
+ <header>
   <div class="CramZ_logo">
-    <img src="CramZ Final Logo (Changed Colour Scheme).png" 
-     alt="CramZ" onclick="logo()">
+    <a href="Desktop1_HomeScreen.html">
+    <img src="assets/CramZ Final Logo (Changed Colour Scheme).png" 
+     alt="CramZ">
+    </a>
   </div>
     
-  <div class="search-box">
-   <input type="text" placeholder="Cram flashcards, quizzes, courses..."/>
-   <span><svg xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 -960 960 960" width="20px" fill="black"><path d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"/></svg></span>
-  </div>
+
+<form class="search-box" id="searchForm">
+    <input
+        type="search"
+        id="searchInput"
+        placeholder="Cram flashcards, quizzes, courses..."
+        aria-label="Search CramZ"
+    >
+
+    <button type="submit" id="searchButton" aria-label="Search">
+        <svg xmlns="http://www.w3.org/2000/svg"
+             height="20px"
+             viewBox="0 -960 960 960"
+             width="20px"
+             fill="black">
+            <path d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"/>
+        </svg>
+    </button>
+</form>
 
   <div id="mySidenav" class="nav_menu">
    <a href="javascript:void(0)" class="closebtn"
      onclick="closeNav()">
      <!--Shalom:this shows as an X symbol to close side nav --> &times;</a>
      <!--Shalom:for now the target links are blank, but when we code the other pages we can connect them -->
-     <a href="#">QuizZ</a>
-     <a href="#">CourseZ</a>
-     <a href="#">VlogZ</a>
-     <a href="#">GameZ</a>
-     <a href="#">CardZ</a>
+     <a href="Desktop2_QuizZ.html">QuizZ</a>
+     <a href="Desktop4_CourseZ.html">CourseZ</a>
+     <a href="Desktop3_VlogZ.html">VlogZ</a>
+     <a href="Desktop6_GameZ.html">GameZ</a>
+     <a href="Desktop5_CardZ.html">CardZ</a>
   </div>
     <!--Shalom: This opens the side nav menu-->
     <span style="font-size:30px;cursor:pointer" onclick="openNav()">&#9776;</span>
 
  </header>
+
   <div class="top-bar">
     CramZ
   </div>
@@ -282,7 +300,7 @@
     </div>
   </div>
 
-  <footer> 
+ <footer> 
   <div class="footer-content">
    <div class="footer-col">
      <h4>About us</h4>
@@ -292,11 +310,11 @@
 
   <div class="footer-col">
      <h4>For students</h4>
-     <p>QuizZ</p>
-     <p>CourseZ</p>
-     <p>CardZ</p>
-     <p>GameZ</p>
-     <p>VlogZ</p>
+     <p><a href="Desktop2_QuizZ.html">QuizZ</a></p>
+     <p><a href="Desktop4_CourseZ.html">CourseZ</a></p>
+     <p><a href="Desktop5_CardZ.html">CardZ</a></p>
+     <p><a href="Desktop6_GameZ.html">GameZ</a></p>
+     <p><a href="Desktop3_VlogZ.html">VlogZ</a></p>
   </div>
   <div class="footer-col">
      <h4>Resources</h4>
@@ -304,8 +322,8 @@
      <p>Sign up</p>
      <p>Honour Code</p>
      <p>Community guidelines</p>
-     <p>Terms</p>
-     <p>EULA</p>
+     <p><a href="Desktop17and18_EulaTos.html">Terms</a></p>
+     <p><a href="Desktop17and18_EulaTos.html">EULA</a></p>
   </div>
   <div class="footer-col">
      <h4>Language</h4>
@@ -317,6 +335,7 @@
   </div>
  </div>
 </footer>
+
     <script>
     function openNav() {
   document.getElementById("mySidenav").style.width = "250px";
@@ -325,8 +344,26 @@
     function closeNav() {
   document.getElementById("mySidenav").style.width = "0";
 }
+          // Find the search bar elements
+    const searchForm = document.getElementById("searchForm");
+    const searchInput = document.getElementById("searchInput");
+
+    // Run when the user submits a search
+    searchForm.addEventListener("submit", function (event) {
+        // Stop the form from reloading the current page
+        event.preventDefault();
+
+        // Get the search text and remove extra spaces
+        const searchText = searchInput.value.trim();
+
+        // Only search if the input is not empty
+        if (searchText !== "") {
+            window.location.href =
+                "Desktop16_SearchResults.html?q=" +
+                encodeURIComponent(searchText);
+        }
+    });
  </script>
-  </div>
 
 </body>
 </html>
