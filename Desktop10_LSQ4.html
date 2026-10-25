@@ -282,41 +282,42 @@
     </div>
   </div>
 
-  <footer> 
-    <div class="footer-content">
-     <div class="footer-col">
-       <h4>About us</h4>
-        <p>About CramZ</p>
-        <p class="faded">How CramZ works</p>
-     </div>
+ <footer> 
+  <div class="footer-content">
+   <div class="footer-col">
+     <h4>About us</h4>
+      <p>About CramZ</p>
+      <p class="faded">How CramZ works</p>
+   </div>
 
-     <div class="footer-col">
-       <h4>For students</h4>
-       <p>QuizZ</p>
-       <p>CourseZ</p>
-       <p>CardZ</p>
-       <p>GameZ</p>
-       <p>VlogZ</p>
-     </div>
-     <div class="footer-col">
-       <h4>Resources</h4>
-       <p>Help Centre</p>
-       <p>Sign up</p>
-       <p>Honour Code</p>
-       <p>Community guidelines</p>
-       <p>Terms</p>
-       <p>EULA</p>
-     </div>
-     <div class="footer-col">
-       <h4>Language</h4>
-       <p>English(UK)</p>
-     </div>
-     <div class="qr-card">
-       <img src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=CramZ" alt="QR Code">
-       <span>Get the app</span>
-     </div>
-    </div>
-  </footer>
+  <div class="footer-col">
+     <h4>For students</h4>
+     <p><a href="Desktop2_QuizZ.html">QuizZ</a></p>
+     <p><a href="Desktop4_CourseZ.html">CourseZ</a></p>
+     <p><a href="Desktop5_CardZ.html">CardZ</a></p>
+     <p><a href="Desktop6_GameZ.html">GameZ</a></p>
+     <p><a href="Desktop3_VlogZ.html">VlogZ</a></p>
+  </div>
+  <div class="footer-col">
+     <h4>Resources</h4>
+     <p>Help Centre</p>
+     <p>Sign up</p>
+     <p>Honour Code</p>
+     <p>Community guidelines</p>
+     <p><a href="Desktop17and18_EulaTos.html">Terms</a></p>
+     <p><a href="Desktop17and18_EulaTos.html">EULA</a></p>
+  </div>
+  <div class="footer-col">
+     <h4>Language</h4>
+     <p>English(UK)</p>
+  </div>
+  <div class="qr-card">
+     <img src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=CramZ" alt="QR Code">
+     <span>Get the app</span>
+  </div>
+ </div>
+</footer>
+
 
   <script>
     function openNav() {
@@ -325,6 +326,26 @@
     function closeNav() {
       document.getElementById("mySidenav").style.width = "0";
     }
+        // Find the search bar elements
+    const searchForm = document.getElementById("searchForm");
+    const searchInput = document.getElementById("searchInput");
+
+    // Run when the user submits a search
+    searchForm.addEventListener("submit", function (event) {
+        // Stop the form from reloading the current page
+        event.preventDefault();
+
+        // Get the search text and remove extra spaces
+        const searchText = searchInput.value.trim();
+
+        // Only search if the input is not empty
+        if (searchText !== "") {
+            window.location.href =
+                "Desktop16_SearchResults.html?q=" +
+                encodeURIComponent(searchText);
+        }
+    });
+
   </script>
 </body>
 </html>
