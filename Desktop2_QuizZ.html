@@ -6,15 +6,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CramZ QuizZ Main Area</title>
 
-  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+ 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 
   <style>
-    /* ==========================================================
-       1. GLOBAL & BASE STYLES
-       ========================================================== */
+    /* CSS */
     * {
       box-sizing: border-box;
       margin: 0;
@@ -120,16 +118,14 @@
       align-items: start;
     }
 
-    /* ==========================================================
-       2. LEFT COLUMN - USER PROFILE & WIDGET & FEATURED QUIZZES
-       ========================================================== */
+    /* This code is for the user profile and widgets  */
     .left-column {
       display: flex;
       flex-direction: column;
       gap: 20px;
     }
 
-    /* White Card Base Container */
+    /* White Card Base  */
     .card-box {
       background-color: #FFFFFF;
       border-radius: 14px;
@@ -171,7 +167,7 @@
       gap: 10px;
     }
 
-    /* "John" Name Tag Pill Box */
+    /* "John" Name Tag  Box */
     .name-badge {
       font-family: 'Plus Jakarta Sans', sans-serif;
       background-color: #F3E6CE;
@@ -184,7 +180,7 @@
       align-self: flex-start;
     }
 
-    /* Progress Slider Bar */
+    /* Progress  Bar */
     .progress-bar-track {
       width: 100%;
       height: 10px;
@@ -202,9 +198,7 @@
       transition: width 0.3s ease;
     }
 
-    /* ----------------------------------------------------------
-       3. INTERACTIVE CLOCK & TIMER WIDGET
-       ---------------------------------------------------------- */
+    /*  This code is for the clock and timer */
     .clock-widget {
       background-color: #E8D8B8;
       border-radius: 10px;
@@ -215,7 +209,7 @@
       position: relative;
     }
 
-    /* Widget Header / Mode Selector */
+    
     .widget-mode-bar {
       display: flex;
       justify-content: space-between;
@@ -260,7 +254,7 @@
       gap: 10px;
     }
 
-    /* Individual Digit Input / Box */
+    /*  Input  Box */
     .digit-box-wrapper {
       display: flex;
       flex-direction: column;
@@ -320,7 +314,7 @@
       color: #2D2A26;
     }
 
-    /* AM / PM Toggle Box */
+    /* AM / PM  */
     .ampm-toggle-box {
       display: flex;
       flex-direction: column;
@@ -403,9 +397,7 @@
       margin: 18px 0 20px 0;
     }
 
-    /* ==========================================================
-       4. FEATURED QUIZZES
-       ========================================================== */
+    /* featured quizzes */
     .featured-heading {
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 16px;
@@ -421,7 +413,7 @@
       gap: 14px;
     }
 
-    /* Quiz Cards - Grey Gradient */
+    /* Quiz Cards  */
     .quiz-card {
       background: linear-gradient(135deg, #B0B0B5 0%, #8E8E93 100%);
       height: 98px;
@@ -459,7 +451,6 @@
       display: block;
     }
 
-    /* Question Mark Speech-Bubble Badge */
     .question-badge {
       position: absolute;
       bottom: 8px;
@@ -478,7 +469,7 @@
       box-shadow: 0 2px 5px rgba(0, 0, 0, 0.12);
     }
 
-    /* Speech Bubble Tip Effect */
+    /*  Tip Effect */
     .question-badge::after {
       content: "";
       position: absolute;
@@ -507,9 +498,7 @@
       font-weight: bold;
     }
 
-    /* ==========================================================
-       5. RIGHT COLUMN - LEADERBOARD & REWARDS
-       ========================================================== */
+    /* This code is for the leader board and rewards */
     .sidebar-heading {
       font-family: 'Plus Jakarta Sans', sans-serif;
       text-align: center;
@@ -520,7 +509,7 @@
       letter-spacing: 0.5px;
     }
 
-    /* Leaderboard Gold/Tan Pill Items */
+    
     .leaderboard-list {
       display: flex;
       flex-direction: column;
@@ -592,7 +581,7 @@
       filter: drop-shadow(0 1px 2px rgba(236, 192, 43, 0.3));
     }
 
-    /* Status Banner for Audio/Timer Notification */
+    /* timer alert  */
     .timer-alert-banner {
       display: none;
       background-color: #2D2A26;
@@ -727,21 +716,21 @@
     <img src="assets/duckavatar.png" alt="Profile Picture" class="custom-profile-img">
 </div>
 
-            <!-- Profile & Interactive Clock Container -->
+            <!-- Profile & Interactive Clock -->
             <div class="profile-details">
               
               <!-- John Name Tag -->
               <div class="name-badge">John</div>
               
-              <!-- Progress Slider Bar -->
+              <!-- Progress  Bar -->
               <div class="progress-bar-track">
                 <div class="progress-bar-fill" id="progress-bar"></div>
               </div>
 
-              <!-- Interactive Digital Clock / Study Timer Widget -->
+              <!--  This code is for the Study Timer  -->
               <div class="clock-widget">
                 
-                <!-- Widget Mode Bar -->
+                <!-- Widget  Bar -->
                 <div class="widget-mode-bar">
                   <span id="widget-status-text">⏱️ COUNTDOWN TIMER MODE</span>
                   <div class="mode-toggle-btns">
@@ -750,11 +739,11 @@
                   </div>
                 </div>
 
-                <!-- Clock Digits Display -->
+                <!-- Clock  Display -->
                 <div class="clock-display-row">
                   <div class="time-digits-container">
                     
-                    <!-- Hours Block -->
+                    <!-- Hours section -->
                     <div class="digit-box-wrapper">
                       <button class="digit-adjust-btn" onclick="adjustTime('hours', 1)">▲</button>
                       <div class="digit-box" title="Click or use arrows to adjust hours">
@@ -765,7 +754,7 @@
 
                     <span class="colon-separator">:</span>
 
-                    <!-- Minutes Block -->
+                    <!-- Minutes section -->
                     <div class="digit-box-wrapper">
                       <button class="digit-adjust-btn" onclick="adjustTime('minutes', 1)">▲</button>
                       <div class="digit-box" title="Click or use arrows to adjust minutes">
@@ -776,14 +765,14 @@
 
                   </div>
 
-                  <!-- AM / PM Toggle Box -->
+                  <!-- AM / PM  -->
                   <div class="ampm-toggle-box" onclick="toggleAMPM()" id="ampm-container" title="Click to toggle AM/PM">
                     <span id="am-badge" class="ampm-active">AM</span>
                     <span id="pm-badge" class="ampm-inactive">PM</span>
                   </div>
                 </div>
 
-                <!-- Widget Footer Controls -->
+                <!-- time Widget Controls -->
                 <div class="widget-footer">
                   <span>🕒</span>
                   <div class="widget-footer-labels">
@@ -796,7 +785,7 @@
                   </div>
                 </div>
 
-                <!-- Alert Banner when Timer Finishes -->
+                <!-- this code is for the timer alert -->
                 <div class="timer-alert-banner" id="timer-alert">
                   🔔 TIME IS UP! Great study session!
                 </div>
@@ -809,7 +798,7 @@
 
           <hr class="divider">
 
-          <!-- FEATURED QUIZZES SECTION -->
+          <!-- quizz section -->
           <h2 class="featured-heading">FEATURED QUIZZES</h2>
 
           <div class="quiz-grid">
@@ -874,7 +863,7 @@
 
       </div>
 
-      <!-- RIGHT COLUMN - LEADERBOARD & REWARDS -->
+      <!-- this code is for the leader board and rewards-->
       <div class="right-column">
         <div class="card-box">
           
@@ -936,7 +925,7 @@
           <h3 class="sidebar-heading">REWARDS FOR TODAY</h3>
           <div class="rewards-pyramid">
             
-            <!-- Row 1: 7 Stars -->
+            <!-- 7 Stars for the rewards section  -->
             <div class="star-row">
               <span class="star-icon">★</span>
               <span class="star-icon">★</span>
@@ -947,7 +936,7 @@
               <span class="star-icon">★</span>
             </div>
 
-            <!-- Row 2: 4 Stars -->
+            <!-- code for  4 Stars -->
             <div class="star-row">
               <span class="star-icon">★</span>
               <span class="star-icon">★</span>
@@ -955,13 +944,13 @@
               <span class="star-icon">★</span>
             </div>
 
-            <!-- Row 3: 2 Stars -->
+            <!-- code for 2 Stars -->
             <div class="star-row">
               <span class="star-icon">★</span>
               <span class="star-icon">★</span>
             </div>
 
-            <!-- Row 4: 1 Star -->
+            <!-- code for 1 Star -->
             <div class="star-row">
               <span class="star-icon">★</span>
             </div>
@@ -1010,11 +999,9 @@
  </div>
 </footer>
 
-  <!-- =================  JAVASCRIPT ================= -->
+  <!-- javascript -->
   <script>
-    /* ----------------------------------------------------------
-       STATE VARIABLES
-       ---------------------------------------------------------- */
+    /* This part of the code states varriable */
     let currentMode = 'timer'; // 'timer' or 'clock'
     let isTimerRunning = false;
     let timerInterval = null;
@@ -1034,41 +1021,9 @@
     const timerAlert = document.getElementById('timer-alert');
     const widgetStatusText = document.getElementById('widget-status-text');
 
-    /* ----------------------------------------------------------
-       WEB AUDIO API - CHIME SOUND GENERATOR
-       ---------------------------------------------------------- */
-    function playChimeSound() {
-      try {
-        const AudioContext = window.AudioContext || window.webkitAudioContext;
-        const ctx = new AudioContext();
+    
 
-        // High pitch pleasant notification bell notes
-        const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
-        notes.forEach((freq, index) => {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-
-          osc.type = 'sine';
-          osc.frequency.value = freq;
-
-          const startTime = ctx.currentTime + (index * 0.15);
-          gain.gain.setValueAtTime(0.3, startTime);
-          gain.gain.exponentialRampToValueAtTime(0.001, startTime + 0.5);
-
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-
-          osc.start(startTime);
-          osc.stop(startTime + 0.5);
-        });
-      } catch (err) {
-        console.log("Audio play blocked by browser:", err);
-      }
-    }
-
-    /* ----------------------------------------------------------
-       FORMAT HELPERS
-       ---------------------------------------------------------- */
+    
     function padZero(num) {
       return num < 10 ? '0' + num : num;
     }
@@ -1078,9 +1033,7 @@
       digitMinutes.value = padZero(mins);
     }
 
-    /* ----------------------------------------------------------
-       WIDGET MODE SWITCHER (Timer vs Live Clock)
-       ---------------------------------------------------------- */
+    /* the code for the timer and live clock */
     function switchWidgetMode(mode) {
       currentMode = mode;
 
@@ -1101,9 +1054,7 @@
       }
     }
 
-    /* ----------------------------------------------------------
-       LIVE CLOCK LOGIC
-       ---------------------------------------------------------- */
+    /* this code is for live clock java script */
     function startLiveClock() {
       if (liveClockInterval) clearInterval(liveClockInterval);
 
@@ -1132,9 +1083,7 @@
       liveClockInterval = setInterval(updateClock, 1000);
     }
 
-    /* ----------------------------------------------------------
-       COUNTDOWN TIMER LOGIC
-       ---------------------------------------------------------- */
+    /* code for countdown  */
     function handleOKBtn() {
       // Allow user sound activation on button tap
       playChimeSound();
@@ -1210,9 +1159,7 @@
       }
     }
 
-    /* ----------------------------------------------------------
-       TIME MANUAL ADJUSTMENTS (+ / -)
-       ---------------------------------------------------------- */
+    /* this symbol is for timer symobols (+/-) */
     function adjustTime(type, amount) {
       if (currentMode === 'clock') return; // Digits fixed to live system time in clock mode
 
@@ -1258,9 +1205,7 @@
       progressBar.style.width = '100%';
     }
 
-    /* ----------------------------------------------------------
-       AM / PM TOGGLE
-       ---------------------------------------------------------- */
+    /* code for swithcing from AM/PM */
     function toggleAMPM() {
       isAM = !isAM;
       updateAMPMDisplay();
@@ -1276,9 +1221,7 @@
       }
     }
 
-    /* ----------------------------------------------------------
-       INIT ON PAGE LOAD
-       ---------------------------------------------------------- */
+    /* init from the start of the page load */
     window.onload = function() {
       // Set initial timer state to 20:00
       updateTimerDisplayFromRemaining();
