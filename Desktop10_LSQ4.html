@@ -84,8 +84,8 @@
      </div>
 
      <div class="nav-buttons">
-       <a href="quiz3_2.html" class="btn">&larr; Previous</a>
-       <a href="quiz5_2.html" class="btn">Next &rarr;</a>
+       <button onclick="goTo('Desktop9_LSQ3.html')" class="btn">&larr; Previous</button>
+       <button onclick="goToNext('Desktop11_LSQ5.html', 'q4')" class="btn">Next &rarr;</button>
      </div>
    </div>
  </div>
@@ -99,6 +99,15 @@
    <div class="qr-card"><img src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=CramZ" alt="QR Code"><span>Get the app</span></div>
   </div>
 </footer>
- <script>function openNav() { document.getElementById("mySidenav").style.width = "250px"; } function closeNav() { document.getElementById("mySidenav").style.width = "0"; }</script>
+ <script>
+    function openNav() { document.getElementById("mySidenav").style.width = "250px"; } 
+    function closeNav() { document.getElementById("mySidenav").style.width = "0"; }
+    function goTo(page) { window.location.href = page; }
+    function goToNext(targetPage, qName) {
+      let selected = document.querySelector('input[name="' + qName + '"]:checked');
+      if (selected) { localStorage.setItem(qName, selected.value); }
+      window.location.href = targetPage;
+    }
+ </script>
 </body>
 </html>
