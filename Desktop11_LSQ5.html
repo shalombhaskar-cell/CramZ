@@ -3,22 +3,112 @@
 <head>
  <meta charset="UTF-8">
  <meta name="viewport" content="width=device-width, initial-scale=1.0">
- <title>BrainZ - Quiz Q5</title>
+ <title>CramZ - LSQ Q5</title>
  <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
-    body { background-color: #f5eaae; color: #000000; }
-    header { background-color: #ffffff; display: flex; align-items: center; justify-content: space-between; padding: 12px 30px; }
-    .CramZ_logo { width: 110px; height: 50px; }
-    .CramZ_logo img { width: 120%; height: 120%; object-fit: cover; }
-    .search-box { display: flex; align-items: center; background-color: #ffffff; border: 1.5px solid #ccc; border-radius: 20px; padding: 6px 15px; width: 55%; margin-top:10px; } 
-    .search-box input { border: none; outline: none; width: 100%; font-size: 14px; }
-    .nav_menu { height: 100%; width: 0; position: fixed; z-index: 1; top: 0; right: 0; background-color: #f7fac3; overflow-x: hidden; padding-top: 60px; transition: 0.5s; }
-    .nav_menu a { padding: 8px 8px 8px 32px; text-decoration: none; font-size: 25px; color: #050505; display: block; transition: 0.3s; }
-    .nav_menu a:hover { color: #4d4d4d; }
-    .nav_menu .closebtn { position: absolute; top: 0; right: 25px; font-size: 36px; margin-left: 50px; }
+    body { background-color: white; color: #000000; }
+    /* Page Header, logo, search box, menu */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+    body {
+      background-color: #ffffff; 
+      color: #000000;
+    }
 
+    header{
+      background-color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 30px;
+    }
+  
+    .CramZ_logo {
+      width: 110px;
+      height: 50px;
+    }
+    .CramZ_logo img {
+      width: 120%;
+      height: 120%;
+      object-fit: cover;
+    }
+    .search-box {
+      display: flex;
+      align-items: center;
+      background-color: #ffffff;
+      border: 1.5px solid #ccc;
+      border-radius: 20px;
+      padding: 6px 15px;
+      width: 55%;
+      margin-top:10px;
+    } 
+    .search-box input {
+      border: none;
+      outline: none;
+      width: 100%;
+      font-size: 14px;
+    }
+
+.search-box button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    outline: none;
+    background: transparent;
+    margin-left: 8px;
+    cursor: pointer;
+}
+
+.search-box button svg {
+    display: block;
+}
+     .sidebar-btn {
+      cursor: pointer;
+    }
+    /* Shalom: Below is CSS for the side navigation menu */
+    .nav_menu {
+      height: 100%; /* 100% Full-height */
+      width: 0; /* 0 width - change this with JavaScript */
+      position: fixed; /* Stay in place */
+      z-index: 1; /* Stay on top */
+      top: 0; /* Stay at the top */
+      right: 0;
+      background-color: #FAEAB1 ; /* Light Yellow*/
+      overflow-x: hidden; /* Disable horizontal scroll */
+      padding-top: 60px; /* Place content 60px from the top */
+      transition: 0.5s; /* 0.5 second transition effect to slide in the sidenav */
+    }
+
+    /* The navigation menu links */
+    .nav_menu a {
+      padding: 8px 8px 8px 32px;
+      text-decoration: none;
+      font-size: 25px;
+      color: #050505;
+      display: block;
+      transition: 0.3s;
+    }
+
+     /* When you mouse over the navigation links, change their color */
+    .nav_menu a:hover {
+      color: #4d4d4d;
+    }
+
+    /* Position and style the close button (top right corner) */
+   .nav_menu .closebtn {
+     position: absolute;
+     top: 0;
+     right: 25px;
+     font-size: 36px;
+     margin-left: 50px;
+    }
     .quiz-bg-wrapper {
-      background-image: linear-gradient(rgba(245, 234, 174, 0.85), rgba(245, 234, 174, 0.5)), url('assets/Background Image for Quiz Questions.png');
+      background-image: linear-gradient(rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.95)), url('assets/Learning Style Quiz BG Image.jpeg');
       background-size: cover; background-position: center; background-repeat: no-repeat;
       padding: 40px 20px 80px 20px;
     }
@@ -29,7 +119,7 @@
     .progress-bar-fill { width: 83.3%; height: 100%; background-color: #2ecc71; border-radius: 10px; }
     .question-heading { font-size: 26px; font-weight: bold; margin-bottom: 35px; color: #000; }
 
-    .option-box { background-color: #ffffff; border: 2px solid #222; border-radius: 35px; padding: 18px 25px; margin: 18px 0; display: flex; align-items: center; text-align: left; cursor: pointer; box-shadow: 0 4px 6px rgba(0,0,0,0.06); }
+    .option-box { background-color: #ffffff; border-radius: 35px; padding: 18px 25px; margin: 18px 0; display: flex; align-items: center; text-align: left; cursor: pointer; box-shadow: 0 5px 8px rgba(0, 0, 0, 0.3); }
     .option-box input[type="radio"] { transform: scale(1.3); margin-right: 20px; cursor: pointer; }
     .option-box label { font-size: 17px; font-weight: 500; color: #111; cursor: pointer; width: 100%; }
 
@@ -37,30 +127,116 @@
     .btn { background-color: transparent; border: none; font-size: 18px; font-weight: bold; color: #000; cursor: pointer; text-decoration: none; padding: 6px 12px; }
     .btn:hover { opacity: 0.7; }
 
-    footer { padding: 40px 20px; background-color: #fcf9ee; border-top: 1px solid #e0e0e0; }
-    .footer-content { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: 1.2fr 1.2fr 1.5fr 1.2fr 120px; gap: 20px; }
-    .footer-col h4 { margin: 0 0 16px 0; font-size: 16px; font-weight: bold; color: #000; }
-    .footer-col p { margin: 0 0 12px 0; font-size: 14px; color: #000; cursor: pointer; }
-    .footer-col p.faded { color: #f3f3f3; }
-    .qr-card { background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 10px; text-align: center; }
-    .qr-card img { width: 100%; height: auto; display: block; }
-    .qr-card span { font-size: 12px; font-weight: bold; display: block; margin-top: 6px; color: #333; }
-    @media screen and (max-height: 450px) { .nav_menu {padding-top: 15px;} .nav_menu a {font-size: 18px;} }
+  /*Page footer, component across all pages*/
+   footer {
+      padding: 40px 20px;
+      background-color: #fcf9ee;
+    }
+
+    .footer-content {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr 1.2fr 1.5fr 1.2fr 120px;
+      gap: 20px;
+    }
+
+    .footer-col h4 {
+      margin: 0 0 16px 0;
+      font-size: 16px;
+      font-weight: bold;
+      color: #000;
+    }
+
+    .footer-col p {
+      margin: 0 0 12px 0;
+      font-size: 14px;
+      color: #000;
+      cursor: pointer;
+    }
+    .footer-col a {
+     color:black;
+    }
+     
+
+    .footer-col p.faded {
+      color: #f3f3f3;
+    }
+
+    .qr-card {
+      background: #ffffff;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .qr-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .qr-card span {
+      font-size: 12px;
+      font-weight: bold;
+      display: block;
+      margin-top: 6px;
+      color: #333;
+    }
+
+    /* On smaller screens, where height is less than 450px, change the style of the sidenav (less padding and a smaller font size) */
+   @media screen and (max-height: 450px) {
+    .nav_menu {padding-top: 15px;}
+    .nav_menu a {font-size: 18px;}
+    }  
  </style>
 </head>
 <body>
  <header>
-  <div class="CramZ_logo"><img src="CramZ Final Logo (Changed Colour Scheme).png" alt="CramZ"></div>
-  <div class="search-box">
-   <input type="text" placeholder="Cram flashcards, quizzes, courses..."/>
-   <span><svg xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 -960 960 960" width="20px" fill="black"><path d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"/></svg></span>
+  <div class="CramZ_logo">
+    <a href="Desktop1_HomeScreen.html">
+    <img src="assets/CramZ Final Logo (Changed Colour Scheme).png" 
+     alt="CramZ">
+    </a>
   </div>
+    
+
+<form class="search-box" id="searchForm">
+    <input
+        type="search"
+        id="searchInput"
+        placeholder="Cram flashcards, quizzes, courses..."
+        aria-label="Search CramZ"
+    >
+
+    <button type="submit" id="searchButton" aria-label="Search">
+        <svg xmlns="http://www.w3.org/2000/svg"
+             height="20px"
+             viewBox="0 -960 960 960"
+             width="20px"
+             fill="black">
+            <path d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"/>
+        </svg>
+    </button>
+</form>
+
   <div id="mySidenav" class="nav_menu">
-   <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a>
-   <a href="#">QuizZ</a><a href="#">CourseZ</a><a href="#">VlogZ</a><a href="#">GameZ</a><a href="#">CardZ</a>
+   <a href="javascript:void(0)" class="closebtn"
+     onclick="closeNav()">
+     <!--Shalom:this shows as an X symbol to close side nav --> &times;</a>
+     <!--Shalom:for now the target links are blank, but when we code the other pages we can connect them -->
+     <a href="Desktop2_QuizZ.html">QuizZ</a>
+     <a href="Desktop4_CourseZ.html">CourseZ</a>
+     <a href="Desktop3_VlogZ.html">VlogZ</a>
+     <a href="Desktop6_GameZ.html">GameZ</a>
+     <a href="Desktop5_CardZ.html">CardZ</a>
   </div>
-  <span style="font-size:30px;cursor:pointer" onclick="openNav()">&#9776;</span>
+    <!--Shalom: This opens the side nav menu-->
+    <span style="font-size:30px;cursor:pointer" onclick="openNav()">&#9776;</span>
+
  </header>
+
 
  <div class="quiz-bg-wrapper">
    <div class="quiz-container">
@@ -90,14 +266,40 @@
    </div>
  </div>
 
- <footer> 
+  <footer> 
   <div class="footer-content">
-   <div class="footer-col"><h4>About us</h4><p>About CramZ</p><p class="faded">How CramZ works</p></div>
-   <div class="footer-col"><h4>For students</h4><p>QuizZ</p><p>CourseZ</p><p>CardZ</p><p>GameZ</p><p>VlogZ</p></div>
-   <div class="footer-col"><h4>Resources</h4><p>Help Centre</p><p>Sign up</p><p>Honour Code</p><p>Community guidelines</p><p>Terms</p><p>EULA</p></div>
-   <div class="footer-col"><h4>Language</h4><p>English(UK)</p></div>
-   <div class="qr-card"><img src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=CramZ" alt="QR Code"><span>Get the app</span></div>
+   <div class="footer-col">
+     <h4>About us</h4>
+      <p>About CramZ</p>
+      <p class="faded">How CramZ works</p>
+   </div>
+
+  <div class="footer-col">
+     <h4>For students</h4>
+     <p><a href="Desktop2_QuizZ.html">QuizZ</a></p>
+     <p><a href="Desktop4_CourseZ.html">CourseZ</a></p>
+     <p><a href="Desktop5_CardZ.html">CardZ</a></p>
+     <p><a href="Desktop6_GameZ.html">GameZ</a></p>
+     <p><a href="Desktop3_VlogZ.html">VlogZ</a></p>
   </div>
+  <div class="footer-col">
+     <h4>Resources</h4>
+     <p>Help Centre</p>
+     <p>Sign up</p>
+     <p>Honour Code</p>
+     <p>Community guidelines</p>
+     <p><a href="Desktop17and18_EulaTos.html">Terms</a></p>
+     <p><a href="Desktop17and18_EulaTos.html">EULA</a></p>
+  </div>
+  <div class="footer-col">
+     <h4>Language</h4>
+     <p>English(UK)</p>
+  </div>
+  <div class="qr-card">
+     <img src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=CramZ" alt="QR Code">
+     <span>Get the app</span>
+  </div>
+ </div>
 </footer>
  <script>
     function openNav() { document.getElementById("mySidenav").style.width = "250px"; } 
@@ -108,6 +310,26 @@
       if (selected) { localStorage.setItem(qName, selected.value); }
       window.location.href = targetPage;
     }
+        // Find the search bar elements
+    const searchForm = document.getElementById("searchForm");
+    const searchInput = document.getElementById("searchInput");
+
+    // Run when the user submits a search
+    searchForm.addEventListener("submit", function (event) {
+        // Stop the form from reloading the current page
+        event.preventDefault();
+
+        // Get the search text and remove extra spaces
+        const searchText = searchInput.value.trim();
+
+        // Only search if the input is not empty
+        if (searchText !== "") {
+            window.location.href =
+                "Desktop16_SearchResults.html?q=" +
+                encodeURIComponent(searchText);
+        }
+    });
+
  </script>
 </body>
 </html>
