@@ -84,7 +84,7 @@
      </div>
 
      <div class="nav-buttons">
-       <a href="quiz5_2.html" class="btn">&larr; Previous</a>
+       <button onclick="goTo('Desktop11_LSQ5.html')" class="btn">&larr; Previous</button>
        <button onclick="calculateResult()" class="btn">Finish &rarr;</button>
      </div>
    </div>
@@ -102,24 +102,32 @@
  <script>
     function openNav() { document.getElementById("mySidenav").style.width = "250px"; }
     function closeNav() { document.getElementById("mySidenav").style.width = "0"; }
+    function goTo(page) { window.location.href = page; }
     
     function calculateResult() {
+      let selected = document.querySelector('input[name="q6"]:checked');
+      if (selected) { localStorage.setItem('q6', selected.value); }
+
       let scores = { visual: 0, auditory: 0, kinesthetic: 0 };
       for (let i = 1; i <= 6; i++) {
-        let selected = document.querySelector('input[name="q' + i + '"]:checked');
-        if (selected) { scores[selected.value]++; }
+        let val = localStorage.getItem('q' + i);
+        if (val && scores[val] !== undefined) {
+          scores[val]++;
+        }
       }
+
       let bestStyle = 'visual';
       let maxScore = -1;
       for (let style in scores) {
         if (scores[style] > maxScore) { maxScore = scores[style]; bestStyle = style; }
       }
+
       if (bestStyle === 'auditory') {
-        window.location.href = 'auditory-result_2.html';
+        window.location.href = 'Desktop13_Auditory-result.html';
       } else if (bestStyle === 'kinesthetic') {
-        window.location.href = 'kinesthetic-result_2.html';
+        window.location.href = 'Desktop15_Kinesthetic-result.html';
       } else {
-        window.location.href = 'visual-result_2.html';
+        window.location.href = 'Desktop14_Visual-result.html';
       }
     }
  </script>
