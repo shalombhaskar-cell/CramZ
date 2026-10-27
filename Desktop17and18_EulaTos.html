@@ -17,8 +17,7 @@
       line-height: 1.5;
     }
 
-    /* 2. TOP HEADER BAR */
- header{
+    header{
       background-color: #ffffff;
       display: flex;
       align-items: center;
@@ -51,6 +50,21 @@
       width: 100%;
       font-size: 14px;
     }
+
+.search-box button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    outline: none;
+    background: transparent;
+    margin-left: 8px;
+    cursor: pointer;
+}
+
+.search-box button svg {
+    display: block;
+}
      .profile_icon {
       width: 70px;
       height: 35px;
@@ -61,6 +75,65 @@
       object-fit: contain;
       margin-top:5px;
     }
+
+  /*Page footer, component across all pages*/
+   footer {
+      padding: 40px 20px;
+      background-color: #fcf9ee;
+    }
+
+    .footer-content {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr 1.2fr 1.5fr 1.2fr 120px;
+      gap: 20px;
+    }
+
+    .footer-col h4 {
+      margin: 0 0 16px 0;
+      font-size: 16px;
+      font-weight: bold;
+      color: #000;
+    }
+
+    .footer-col p {
+      margin: 0 0 12px 0;
+      font-size: 14px;
+      color: #000;
+      cursor: pointer;
+    }
+    .footer-col a {
+     color:black;
+    }
+     
+
+    .footer-col p.faded {
+      color: #f3f3f3;
+    }
+
+    .qr-card {
+      background: #ffffff;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .qr-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .qr-card span {
+      font-size: 12px;
+      font-weight: bold;
+      display: block;
+      margin-top: 6px;
+      color: #333;
+    }
+
 
     /* 3. MAIN CONTENT CONTAINER */
     .container {
@@ -145,81 +218,45 @@
       font-size: 14px;
     }
 
-    /* 6. DETAILED FOOTER */
-    footer {
-      margin-top: 50px;
-      padding: 40px 20px;
-      background-color: #fcf9ee;
-    }
-
-    .footer-content {
-      max-width: 900px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1.2fr 1.2fr 1.5fr 1.2fr 120px;
-      gap: 20px;
-    }
-
-    .footer-col h4 {
-      margin: 0 0 16px 0;
-      font-size: 16px;
-      font-weight: bold;
-      color: #000;
-    }
-
-    .footer-col p {
-      margin: 0 0 12px 0;
-      font-size: 14px;
-      color: #000;
-      cursor: pointer;
-    }
-
-    .footer-col p.faded {
-      color: #f3f3f3;
-    }
-
-    .qr-card {
-      background: #ffffff;
-      border: 1px solid #e0e0e0;
-      border-radius: 8px;
-      padding: 10px;
-      text-align: center;
-    }
-
-    .qr-card img {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-
-    .qr-card span {
-      font-size: 12px;
-      font-weight: bold;
-      display: block;
-      margin-top: 6px;
-      color: #333;
-    }
   </style>
 </head>
 <body>
 
-  <!-- TOP HEADER BAR -->
  <header>
-   <div class="CramZ_logo">
-    <img src="CramZ Final Logo (Changed Colour Scheme).png" 
-     alt="CramZ" onclick="logo()">
+  <div class="CramZ_logo">
+    <a href="Desktop1_HomeScreen.html">
+    <img src="assets/CramZ Final Logo (Changed Colour Scheme).png" 
+     alt="CramZ">
+    </a>
   </div>
     
-  <div class="search-box">
-   <input type="text" placeholder="Cram flashcards, quizzes, courses..."/>
-   <span><svg xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 -960 960 960" width="20px" fill="black"><path d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"/></svg></span>
-  </div>
+
+<form class="search-box" id="searchForm">
+    <input
+        type="search"
+        id="searchInput"
+        placeholder="Cram flashcards, quizzes, courses..."
+        aria-label="Search CramZ"
+    >
+
+    <button type="submit" id="searchButton" aria-label="Search">
+        <svg xmlns="http://www.w3.org/2000/svg"
+             height="20px"
+             viewBox="0 -960 960 960"
+             width="20px"
+             fill="black">
+            <path d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"/>
+        </svg>
+    </button>
+</form>
 
   <div class="profile_icon">
-   <img src="profileicon.png"
+   <img src="assets/profileicon.png"
     alt="Profile">
   </div>
  </header>
+
+
   <!-- MAIN CONTENT CONTAINER -->
   <div class="container">
     
@@ -365,48 +402,41 @@
 
   </div>
 
-  <!-- VISUAL FOOTER -->
-  <footer>
-    <div class="footer-content">
-      
-      <div class="footer-col">
-        <h4>About us</h4>
-        <p>About CramZ</p>
-        <p class="faded">How CramZ works</p>
-      </div>
+ <footer> 
+  <div class="footer-content">
+   <div class="footer-col">
+     <h4>About us</h4>
+      <p>About CramZ</p>
+      <p class="faded">How CramZ works</p>
+   </div>
 
-      <div class="footer-col">
-        <h4>For students</h4>
-        <p>QuizZ</p>
-        <p>CourseZ</p>
-        <p>CardZ</p>
-        <p>GameZ</p>
-        <p>VlogZ</p>
-      </div>
-
-      <div class="footer-col">
-        <h4>Resources</h4>
-        <p>Help Centre</p>
-        <p>Sign up</p>
-        <p>Honour Code</p>
-        <p>Community guidelines</p>
-        <p onclick="switchPage('tos')">Terms</p>
-        <p onclick="switchPage('eula')">EULA</p>
-      </div>
-
-      <div class="footer-col">
-        <h4>Language</h4>
-        <p>English(UK)</p>
-      </div>
-
-      <div class="qr-card">
-        <img src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=CramZ" alt="QR Code">
-        <span>Get the app</span>
-      </div>
-
-    </div>
-  </footer>
-
+  <div class="footer-col">
+     <h4>For students</h4>
+     <p><a href="Desktop2_QuizZ.html">QuizZ</a></p>
+     <p><a href="Desktop4_CourseZ.html">CourseZ</a></p>
+     <p><a href="Desktop5_CardZ.html">CardZ</a></p>
+     <p><a href="Desktop6_GameZ.html">GameZ</a></p>
+     <p><a href="Desktop3_VlogZ.html">VlogZ</a></p>
+  </div>
+  <div class="footer-col">
+     <h4>Resources</h4>
+     <p>Help Centre</p>
+     <p>Sign up</p>
+     <p>Honour Code</p>
+     <p>Community guidelines</p>
+     <p><a href="Desktop17and18_EulaTos.html">Terms</a></p>
+     <p><a href="Desktop17and18_EulaTos.html">EULA</a></p>
+  </div>
+  <div class="footer-col">
+     <h4>Language</h4>
+     <p>English(UK)</p>
+  </div>
+  <div class="qr-card">
+     <img src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=CramZ" alt="QR Code">
+     <span>Get the app</span>
+  </div>
+ </div>
+</footer>
   <!-- JAVASCRIPT SWITCHING LOGIC -->
   <script>
     function switchPage(page) {
@@ -427,6 +457,26 @@
         document.getElementById('tab-eula').classList.add('active');
       }
     }
+        // Find the search bar elements
+    const searchForm = document.getElementById("searchForm");
+    const searchInput = document.getElementById("searchInput");
+
+    // Run when the user submits a search
+    searchForm.addEventListener("submit", function (event) {
+        // Stop the form from reloading the current page
+        event.preventDefault();
+
+        // Get the search text and remove extra spaces
+        const searchText = searchInput.value.trim();
+
+        // Only search if the input is not empty
+        if (searchText !== "") {
+            window.location.href =
+                "Desktop16_SearchResults.html?q=" +
+                encodeURIComponent(searchText);
+        }
+    });
+
   </script>
 
 </body>
